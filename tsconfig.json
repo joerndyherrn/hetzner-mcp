@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@lotse/hetzner-sdk": ["./packages/hetzner-sdk/src/index.ts"]
+    }
+  },
+  "include": ["scripts", "packages/*/test", "vitest.config.ts"]
+}

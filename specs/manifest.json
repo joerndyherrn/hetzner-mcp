@@ -1,0 +1,14 @@
+{
+  "specs": {
+    "cloud": {
+      "source": "https://docs.hetzner.cloud/cloud.spec.json",
+      "sha256": "1695d32342baff48795fe0402f43055690d0472c42bf9bd4ba02cd5d9ee06bb5",
+      "updatedAt": "2026-11-02T21:32:10.356Z"
+    },
+    "hetzner": {
+      "source": "https://docs.hetzner.cloud/hetzner.spec.json",
+      "sha256": "d24c437d69e338a40608bf5bba2c6a247cf210cc864855264864b044ee66f5c9",
+      "updatedAt": "2026-11-02T21:32:10.536Z"
+    }
+  }
+}

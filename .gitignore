@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+.DS_Store
+packages/mcp/README.md
+
+# Internal strategy and research (kept locally, not for the public repository)
+docs/PLAN.md
+research_notes/
+reports/

@@ -1,0 +1,39 @@
+{
+  "name": "lotse-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "sync:specs": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/sync-specs.ts",
+    "generate": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/generate.ts",
+    "catalog:diff": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/catalog-diff.ts",
+    "build": "tsc -b packages/hetzner-sdk packages/mcp",
+    "typecheck": "tsc -b packages/hetzner-sdk packages/mcp && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "clean": "node -e \"for (const d of ['packages/hetzner-sdk/dist','packages/mcp/dist']) require('node:fs').rmSync(d,{recursive:true,force:true})\"",
+    "changeset": "changeset",
+    "smoke": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/smoke.ts",
+    "live": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/live.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.4",
+    "@changesets/cli": "3.0.3",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "^22.20.5",
+    "openapi-typescript": "7.13.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "openapi-typescript>typescript": "6"
+      }
+    }
+  }
+}

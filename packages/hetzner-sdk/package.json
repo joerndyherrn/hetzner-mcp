@@ -1,0 +1,39 @@
+{
+  "name": "@lotse/hetzner-sdk",
+  "version": "1.0.0",
+  "description": "Typed TypeScript client for the Hetzner Cloud, Storage Box and Robot APIs, generated from OpenAPI specs. Unofficial, not affiliated with Hetzner Online GmbH.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "catalog",
+    "!dist/.tsbuildinfo"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "keywords": [
+    "hetzner",
+    "hetzner-cloud",
+    "hcloud",
+    "robot",
+    "storage-box",
+    "openapi",
+    "sdk"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joerndyherrn/lotse.git",
+    "directory": "packages/hetzner-sdk"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.joerndyherrn/lotse",
+  "title": "Lotse for Hetzner",
+  "description": "Safe, cost-aware MCP server for Hetzner Cloud, Storage Boxes and Robot. Read-only by default, plans with prices and orderability before every change, audits and cost reports. Unofficial.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/joerndyherrn/lotse",
+  "repository": {
+    "url": "https://github.com/joerndyherrn/lotse",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@lotse/mcp",
+      "version": "1.0.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "HCLOUD_TOKEN",
+          "description": "Hetzner Console project API token (Read token recommended)",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "HETZNER_ROBOT_USER",
+          "description": "Robot webservice user for dedicated servers and the server auction",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "HETZNER_ROBOT_PASSWORD",
+          "description": "Robot webservice password",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "LOTSE_MODE",
+          "description": "read-only (default), read-write or full",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/joerndyherrn/lotse:1.0.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "HCLOUD_TOKEN",
+          "description": "Hetzner Console project API token (Read token recommended)",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "LOTSE_MODE",
+          "description": "read-only (default), read-write or full",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

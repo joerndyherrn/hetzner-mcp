@@ -1,0 +1,4750 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hetzner Robot Webservice (community-curated subset)",
+    "version": "2026-11-02",
+    "description": "Unofficial, community-curated OpenAPI description of a subset of the Hetzner Robot webservice (dedicated servers). Hetzner publishes no OpenAPI spec for Robot; this file was written from the public documentation at https://robot.hetzner.com/doc/webservice/en.html (retrieved 2026-11-02; page `Last-Modified: Mon, 02 Nov 2026 09:56:18 GMT`). It is not affiliated with or endorsed by Hetzner Online GmbH.\n\n**Conventions taken from the docs**\n- HTTPS only, base URL `https://robot-ws.your-server.de`.\n- HTTP Basic Auth with a webservice user, created in Robot via the user menu: \"Settings\" -> \"Web service and app settings\". Failed authentication returns 401, and the IP from which you attempt to access is blocked for 10 minutes after 3 failed login attempts.\n- POST parameters are sent as `application/x-www-form-urlencoded`. Arrays use PHP-style brackets (`authorized_key[]=<fp1>&authorized_key[]=<fp2>`); firewall rules use `rules[input][0][name]=...`.\n- Responses are JSON (appending `.yaml` to the path returns YAML; not modelled here). Success is 200 OK, or 201 Created when a resource was created.\n- Objects are wrapped in a key named after the resource (e.g. `{\"server\": {...}}`), and list endpoints return arrays of such wrappers. vSwitch responses are the exception: they are not wrapped.\n- Errors use `{\"error\": {\"status\", \"code\", \"message\"}}`. `INVALID_INPUT` (400) adds `missing` and `invalid`, a reached request limit returns 403 `RATE_LIMIT_EXCEEDED` with `max_request` and `interval`, and maintenance returns 503.\n\n**Extensions used here**\n- `x-rate-limit`: documented request limit of the endpoint.\n- `x-error-codes`: documented endpoint-specific error codes.\n- `x-unverified: true`: element whose exact form the docs do not state unambiguously (explained in the project's research notes).\n\n**Not included**: ordering, cancellation and other billable endpoints; Storage Box endpoints (moved to api.hetzner.com); Linux/VNC/Windows installation; MAC and traffic-warning settings; firewall templates; vSwitch changes.",
+    "license": {
+      "name": "Apache-2.0",
+      "identifier": "Apache-2.0"
+    }
+  },
+  "externalDocs": {
+    "description": "Hetzner Robot webservice documentation",
+    "url": "https://robot.hetzner.com/doc/webservice/en.html"
+  },
+  "servers": [
+    {
+      "url": "https://robot-ws.your-server.de",
+      "description": "Hetzner Robot webservice (HTTPS only)"
+    }
+  ],
+  "security": [
+    {
+      "RobotBasicAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "server",
+      "description": "Dedicated servers of the Robot account (docs section \"Server\")."
+    },
+    {
+      "name": "reset",
+      "description": "Reset options and execution (docs section \"Reset\")."
+    },
+    {
+      "name": "boot",
+      "description": "Boot configuration, limited here to reading it and to the Rescue System (docs section \"Boot configuration\")."
+    },
+    {
+      "name": "wol",
+      "description": "Wake on LAN (docs section \"Wake on LAN\")."
+    },
+    {
+      "name": "ip",
+      "description": "Single IP addresses (docs section \"IP\")."
+    },
+    {
+      "name": "subnet",
+      "description": "Subnets (docs section \"Subnet\")."
+    },
+    {
+      "name": "failover",
+      "description": "Failover IPs and their routing (docs section \"Failover\")."
+    },
+    {
+      "name": "rdns",
+      "description": "Reverse DNS (PTR) entries (docs section \"Reverse DNS\")."
+    },
+    {
+      "name": "traffic",
+      "description": "Traffic statistics of IPs and subnets (docs section \"Traffic\")."
+    },
+    {
+      "name": "key",
+      "description": "SSH keys stored in Robot, referenced by fingerprint (docs section \"SSH keys\")."
+    },
+    {
+      "name": "firewall",
+      "description": "Firewall configuration of a server (docs section \"Firewall\"); templates are not included."
+    },
+    {
+      "name": "vswitch",
+      "description": "vSwitches, read-only (docs section \"vSwitch\")."
+    },
+    {
+      "name": "server_market",
+      "description": "Server auction (server market, Serverbörse) products, read-only (docs section \"Server ordering\")."
+    },
+    {
+      "name": "order",
+      "description": "Standard dedicated server products, read-only (docs section \"Server ordering\")."
+    }
+  ],
+  "paths": {
+    "/server": {
+      "get": {
+        "operationId": "robot_list_servers",
+        "tags": [
+          "server"
+        ],
+        "summary": "List all dedicated servers",
+        "description": "Query data of all servers. Returns an array of `{\"server\": {...}}` objects with main IP address, main IPv6 net, server number, name, product, data center, traffic quota, status, cancellation flag, paid-until date, single IPs and subnets. Feature flags (reset, rescue, wol, ...) are only returned by robot_get_server. If nothing is found, the docs list HTTP 404 `SERVER_NOT_FOUND` (\"No server found\").",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-server"
+        },
+        "responses": {
+          "200": {
+            "description": "Array of server objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "server"
+                    ],
+                    "properties": {
+                      "server": {
+                        "$ref": "#/components/schemas/Server"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: No server found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 200,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "No server found"
+          }
+        ]
+      }
+    },
+    "/server/{server-number}": {
+      "get": {
+        "operationId": "robot_get_server",
+        "tags": [
+          "server"
+        ],
+        "summary": "Get a dedicated server",
+        "description": "Query server data for a specific server. In addition to the list fields it returns availability flags for the reset system, Rescue System, VNC/Windows/Plesk/cPanel installation, Wake on LAN and hot swap, plus the linked Storage Box ID.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-server-server-number"
+        },
+        "parameters": [
+          {
+            "name": "server-number",
+            "in": "path",
+            "required": true,
+            "description": "Server number (Server ID), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Server object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "server"
+                  ],
+                  "properties": {
+                    "server": {
+                      "$ref": "#/components/schemas/ServerDetail"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server with id {server-number} not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 200,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server with id {server-number} not found"
+          }
+        ]
+      }
+    },
+    "/reset/{server-number}": {
+      "get": {
+        "operationId": "robot_get_reset_options",
+        "tags": [
+          "reset"
+        ],
+        "summary": "Get reset options of a server",
+        "description": "Query reset options for a specific server: the reset types this server supports (`reset.type`) and its current operating status. The docs example captions distinguish servers on which software reboots can be performed (types `sw`, `hw`, `man`; operating_status `not supported`) from servers whose operating status can be queried and whose power button can be operated (types `power`, `power_long`, `hw`, `man`; operating_status `running`).",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-reset-server-number"
+        },
+        "parameters": [
+          {
+            "name": "server-number",
+            "in": "path",
+            "required": true,
+            "description": "Server number (Server ID), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reset options.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "reset"
+                  ],
+                  "properties": {
+                    "reset": {
+                      "$ref": "#/components/schemas/ResetOptions"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server with id {server-number} not found; `RESET_NOT_AVAILABLE`: The server has no reset option.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server with id {server-number} not found"
+          },
+          {
+            "status": 404,
+            "code": "RESET_NOT_AVAILABLE",
+            "description": "The server has no reset option"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "robot_reset_server",
+        "tags": [
+          "reset"
+        ],
+        "summary": "Execute a reset on a server",
+        "description": "Execute reset on specific server. Disruptive: the server is reset according to `type`, which must be one of the options returned by robot_get_reset_options for this server.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#post-reset-server-number"
+        },
+        "parameters": [
+          {
+            "name": "server-number",
+            "in": "path",
+            "required": true,
+            "description": "Server number (Server ID), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "title": "ResetServerRequest",
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "Reset type to execute. Must be one of this server's options from robot_get_reset_options. Allowed values here are the ones shown in the docs examples; the docs do not define them further (captions associate `sw` with software reboots and `power`/`power_long` with operating the power button; error RESET_MANUAL_ACTIVE refers to a running manual reset).",
+                    "enum": [
+                      "sw",
+                      "hw",
+                      "man",
+                      "power",
+                      "power_long"
+                    ],
+                    "x-unverified": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Executed reset.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "reset"
+                  ],
+                  "properties": {
+                    "reset": {
+                      "$ref": "#/components/schemas/ResetResult"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Documented error codes: `INVALID_INPUT`: Invalid input parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server with id {server-number} not found; `RESET_NOT_AVAILABLE`: The server has no reset option.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Documented error codes: `RESET_MANUAL_ACTIVE`: There is already a running manual reset.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `RESET_FAILED`: Resetting failed due to an internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 50,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 400,
+            "code": "INVALID_INPUT",
+            "description": "Invalid input parameters"
+          },
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server with id {server-number} not found"
+          },
+          {
+            "status": 404,
+            "code": "RESET_NOT_AVAILABLE",
+            "description": "The server has no reset option"
+          },
+          {
+            "status": 409,
+            "code": "RESET_MANUAL_ACTIVE",
+            "description": "There is already a running manual reset"
+          },
+          {
+            "status": 500,
+            "code": "RESET_FAILED",
+            "description": "Resetting failed due to an internal error"
+          }
+        ]
+      }
+    },
+    "/boot/{server-number}": {
+      "get": {
+        "operationId": "robot_get_boot_config",
+        "tags": [
+          "boot"
+        ],
+        "summary": "Get boot configuration of a server",
+        "description": "Query the current boot configuration status for a server (Rescue System, Linux, VNC and Windows installation). There can be only one configuration active at any time for one server. List-valued fields (os, dist, lang, arch) contain the available values, or the active value when that configuration is active.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-boot-server-number"
+        },
+        "parameters": [
+          {
+            "name": "server-number",
+            "in": "path",
+            "required": true,
+            "description": "Server number (Server ID), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Boot configuration.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "boot"
+                  ],
+                  "properties": {
+                    "boot": {
+                      "$ref": "#/components/schemas/BootConfig"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server with id {server-number} not found; `BOOT_NOT_AVAILABLE`: No boot configuration available for this server.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server with id {server-number} not found"
+          },
+          {
+            "status": 404,
+            "code": "BOOT_NOT_AVAILABLE",
+            "description": "No boot configuration available for this server"
+          }
+        ]
+      }
+    },
+    "/boot/{server-number}/rescue": {
+      "get": {
+        "operationId": "robot_get_rescue",
+        "tags": [
+          "boot"
+        ],
+        "summary": "Get Rescue System options",
+        "description": "Query boot options for the Rescue System: available operating systems (`os`, e.g. `linux`, `vkvm`), whether it is active, the current root password (or null) and SSH keys.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-boot-server-number-rescue"
+        },
+        "parameters": [
+          {
+            "name": "server-number",
+            "in": "path",
+            "required": true,
+            "description": "Server number (Server ID), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rescue System configuration.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "rescue"
+                  ],
+                  "properties": {
+                    "rescue": {
+                      "$ref": "#/components/schemas/RescueConfig"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server with id {server-number} not found; `BOOT_NOT_AVAILABLE`: No boot configuration available for this server.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server with id {server-number} not found"
+          },
+          {
+            "status": 404,
+            "code": "BOOT_NOT_AVAILABLE",
+            "description": "No boot configuration available for this server"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "robot_activate_rescue",
+        "tags": [
+          "boot"
+        ],
+        "summary": "Activate the Rescue System",
+        "description": "Activate Rescue System. The response contains the generated root password (`rescue.password`). Optionally pass SSH key fingerprints (`authorized_key[]`, see robot_list_ssh_keys) and a keyboard layout. Per the Hetzner Docs article on the Rescue System, activation only schedules the next boot, is valid for one boot and expires if the server is not rebooted within 60 minutes; a reboot (e.g. robot_reset_server) is needed to enter it.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#post-boot-server-number-rescue"
+        },
+        "parameters": [
+          {
+            "name": "server-number",
+            "in": "path",
+            "required": true,
+            "description": "Server number (Server ID), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "title": "ActivateRescueRequest",
+                "type": "object",
+                "required": [
+                  "os"
+                ],
+                "properties": {
+                  "os": {
+                    "type": "string",
+                    "description": "Operating System, one of `rescue.os` from robot_get_rescue (e.g. `linux`, `vkvm`).",
+                    "examples": [
+                      "linux"
+                    ]
+                  },
+                  "arch": {
+                    "type": "integer",
+                    "description": "Architecture (optional, default: 64). Deprecated in the docs.",
+                    "default": 64,
+                    "deprecated": true
+                  },
+                  "authorized_key[]": {
+                    "type": "array",
+                    "description": "One or more SSH key fingerprints (optional). Sent as repeated `authorized_key[]=<fingerprint>` fields.",
+                    "items": {
+                      "type": "string",
+                      "examples": [
+                        "15:28:b0:03:95:f0:77:b3:10:56:15:6b:77:22:a5:bb"
+                      ]
+                    }
+                  },
+                  "keyboard": {
+                    "type": "string",
+                    "description": "Desired keyboard layout (optional, default: us).",
+                    "default": "us"
+                  }
+                }
+              },
+              "encoding": {
+                "authorized_key[]": {
+                  "style": "form",
+                  "explode": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Activated Rescue System configuration.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "rescue"
+                  ],
+                  "properties": {
+                    "rescue": {
+                      "$ref": "#/components/schemas/RescueConfig"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Documented error codes: `INVALID_INPUT`: Invalid input parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server with id {server-number} not found; `BOOT_NOT_AVAILABLE`: No boot configuration available for this server.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `BOOT_ACTIVATION_FAILED`: Activation of the Rescue System failed due to an internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 400,
+            "code": "INVALID_INPUT",
+            "description": "Invalid input parameters"
+          },
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server with id {server-number} not found"
+          },
+          {
+            "status": 404,
+            "code": "BOOT_NOT_AVAILABLE",
+            "description": "No boot configuration available for this server"
+          },
+          {
+            "status": 500,
+            "code": "BOOT_ACTIVATION_FAILED",
+            "description": "Activation of the Rescue System failed due to an internal error"
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "robot_deactivate_rescue",
+        "tags": [
+          "boot"
+        ],
+        "summary": "Deactivate the Rescue System",
+        "description": "Deactivate Rescue System. Returns the Rescue System options with `active: false` and `password: null`.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#delete-boot-server-number-rescue"
+        },
+        "parameters": [
+          {
+            "name": "server-number",
+            "in": "path",
+            "required": true,
+            "description": "Server number (Server ID), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deactivated Rescue System configuration.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "rescue"
+                  ],
+                  "properties": {
+                    "rescue": {
+                      "$ref": "#/components/schemas/RescueConfig"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server with id {server-number} not found; `BOOT_NOT_AVAILABLE`: No boot configuration available for this server.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `BOOT_DEACTIVATION_FAILED`: Deactivation of the Rescue System failed due to an internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server with id {server-number} not found"
+          },
+          {
+            "status": 404,
+            "code": "BOOT_NOT_AVAILABLE",
+            "description": "No boot configuration available for this server"
+          },
+          {
+            "status": 500,
+            "code": "BOOT_DEACTIVATION_FAILED",
+            "description": "Deactivation of the Rescue System failed due to an internal error"
+          }
+        ]
+      }
+    },
+    "/wol/{server-number}": {
+      "post": {
+        "operationId": "robot_wake_on_lan",
+        "tags": [
+          "wol"
+        ],
+        "summary": "Send a Wake on LAN packet",
+        "description": "Send Wake On LAN packet to server. Takes no parameters; the docs example sends an empty form body (`curl -d ''`).",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#post-wol-server-number"
+        },
+        "parameters": [
+          {
+            "name": "server-number",
+            "in": "path",
+            "required": true,
+            "description": "Server number (Server ID), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Wake on LAN data of the server.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "wol"
+                  ],
+                  "properties": {
+                    "wol": {
+                      "$ref": "#/components/schemas/ServerIdentity"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server not found; `WOL_NOT_AVAILABLE`: Wake On LAN is not available on this server.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `WOL_FAILED`: Sending Wake On LAN packet failed due to an internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 10,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server not found"
+          },
+          {
+            "status": 404,
+            "code": "WOL_NOT_AVAILABLE",
+            "description": "Wake On LAN is not available on this server"
+          },
+          {
+            "status": 500,
+            "code": "WOL_FAILED",
+            "description": "Sending Wake On LAN packet failed due to an internal error"
+          }
+        ]
+      }
+    },
+    "/ip": {
+      "get": {
+        "operationId": "robot_list_ips",
+        "tags": [
+          "ip"
+        ],
+        "summary": "List single IP addresses",
+        "description": "Query list of all single IP addresses, optionally only those assigned to one server (`server_ip`). The traffic warning fields are deprecated and will be removed on 12 January 2027. If nothing is found, the docs list HTTP 404 `NOT_FOUND` (\"No IP addresses found\").",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-ip"
+        },
+        "parameters": [
+          {
+            "name": "server_ip",
+            "in": "query",
+            "required": false,
+            "description": "Server main IP address, show only IP addresses assigned to this server.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "123.123.123.123"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Array of IP objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "ip"
+                    ],
+                    "properties": {
+                      "ip": {
+                        "$ref": "#/components/schemas/IpAddress"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: No IP addresses found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 5000,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "No IP addresses found"
+          }
+        ]
+      }
+    },
+    "/ip/{ip}": {
+      "get": {
+        "operationId": "robot_get_ip",
+        "tags": [
+          "ip"
+        ],
+        "summary": "Get a single IP address",
+        "description": "Query data for a specific IP address: gateway, netmask (CIDR), broadcast address, assigned server, lock status and separate MAC address.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-ip-ip"
+        },
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "description": "Single IP address, e.g. 123.123.123.123.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "123.123.123.123"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "IP object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ip"
+                  ],
+                  "properties": {
+                    "ip": {
+                      "$ref": "#/components/schemas/IpAddressDetail"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `IP_NOT_FOUND`: No IP addresses found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 5000,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "IP_NOT_FOUND",
+            "description": "No IP addresses found"
+          }
+        ]
+      }
+    },
+    "/subnet": {
+      "get": {
+        "operationId": "robot_list_subnets",
+        "tags": [
+          "subnet"
+        ],
+        "summary": "List subnets",
+        "description": "Query list of all subnets, optionally only those assigned to one server (`server_ip`). The traffic warning fields are deprecated and will be removed on 12 January 2027. If nothing is found, the docs list HTTP 404 `NOT_FOUND` (\"No subnets found\").",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-subnet"
+        },
+        "parameters": [
+          {
+            "name": "server_ip",
+            "in": "query",
+            "required": false,
+            "description": "Server main IP address, show only subnets assigned to this server.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "123.123.123.123"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Array of subnet objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "subnet"
+                    ],
+                    "properties": {
+                      "subnet": {
+                        "$ref": "#/components/schemas/Subnet"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: No subnets found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 5000,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "No subnets found"
+          }
+        ]
+      }
+    },
+    "/failover": {
+      "get": {
+        "operationId": "robot_list_failover_ips",
+        "tags": [
+          "failover"
+        ],
+        "summary": "List failover IPs",
+        "description": "Query failover data for all servers: failover net address, netmask, the server the failover IP belongs to and the server it is currently routed to (`active_server_ip`). If nothing is found, the docs list HTTP 404 `NOT_FOUND` (\"No failover IP addresses found\").",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-failover"
+        },
+        "responses": {
+          "200": {
+            "description": "Array of failover objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "failover"
+                    ],
+                    "properties": {
+                      "failover": {
+                        "$ref": "#/components/schemas/FailoverIp"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: No failover IP addresses found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 100,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "No failover IP addresses found"
+          }
+        ]
+      }
+    },
+    "/failover/{failover-ip}": {
+      "get": {
+        "operationId": "robot_get_failover_ip",
+        "tags": [
+          "failover"
+        ],
+        "summary": "Get a failover IP",
+        "description": "Query specific failover IP address data (IPv4 address or IPv6 net).",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-failover-failover-ip"
+        },
+        "parameters": [
+          {
+            "name": "failover-ip",
+            "in": "path",
+            "required": true,
+            "description": "Failover IPv4 address or failover IPv6 net address, e.g. 123.123.123.123 or 2a01:4f8:fff1::.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "123.123.123.123",
+                "2a01:4f8:fff1::"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Failover object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "failover"
+                  ],
+                  "properties": {
+                    "failover": {
+                      "$ref": "#/components/schemas/FailoverIp"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: Failover IP address not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 100,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "Failover IP address not found"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "robot_route_failover_ip",
+        "tags": [
+          "failover"
+        ],
+        "summary": "Route a failover IP to another server",
+        "description": "Switch routing of failover IP address to another server. For proper use, the failover IP must be configured (not ordered) on all servers it can be switched to, regardless of where it is currently routed to.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#post-failover-failover-ip"
+        },
+        "parameters": [
+          {
+            "name": "failover-ip",
+            "in": "path",
+            "required": true,
+            "description": "Failover IPv4 address or failover IPv6 net address, e.g. 123.123.123.123 or 2a01:4f8:fff1::.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "123.123.123.123",
+                "2a01:4f8:fff1::"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "title": "RouteFailoverIpRequest",
+                "type": "object",
+                "required": [
+                  "active_server_ip"
+                ],
+                "properties": {
+                  "active_server_ip": {
+                    "type": "string",
+                    "description": "Main IP address of the server where the failover IP should be routed to. In case of IPv6 subnets, it must be set to the subnet address of the server's main IPv6 subnet.",
+                    "examples": [
+                      "124.124.124.124",
+                      "2a01:4f8:0:5176::"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Failover object with the new `active_server_ip`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "failover"
+                  ],
+                  "properties": {
+                    "failover": {
+                      "$ref": "#/components/schemas/FailoverIp"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Documented error codes: `INVALID_INPUT`: Invalid input parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: Failover IP address not found; `FAILOVER_NEW_SERVER_NOT_FOUND`: Destination server not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Documented error codes: `FAILOVER_ALREADY_ROUTED`: The failover IP address is already routed to the selected server; `FAILOVER_LOCKED`: Switching the failover IP address is blocked due to another active request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `FAILOVER_FAILED`: Due to an internal error switching of the failover IP address failed; `FAILOVER_NOT_COMPLETE`: Due to an internal error switching of the failover IP address failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 50,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 400,
+            "code": "INVALID_INPUT",
+            "description": "Invalid input parameters"
+          },
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "Failover IP address not found"
+          },
+          {
+            "status": 404,
+            "code": "FAILOVER_NEW_SERVER_NOT_FOUND",
+            "description": "Destination server not found"
+          },
+          {
+            "status": 409,
+            "code": "FAILOVER_ALREADY_ROUTED",
+            "description": "The failover IP address is already routed to the selected server"
+          },
+          {
+            "status": 409,
+            "code": "FAILOVER_LOCKED",
+            "description": "Switching the failover IP address is blocked due to another active request"
+          },
+          {
+            "status": 500,
+            "code": "FAILOVER_FAILED",
+            "description": "Due to an internal error switching of the failover IP address failed"
+          },
+          {
+            "status": 500,
+            "code": "FAILOVER_NOT_COMPLETE",
+            "description": "Due to an internal error switching of the failover IP address failed"
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "robot_delete_failover_routing",
+        "tags": [
+          "failover"
+        ],
+        "summary": "Delete the routing of a failover IP",
+        "description": "Delete the routing of a failover IP. Afterwards `active_server_ip` is null.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#delete-failover-failover-ip"
+        },
+        "parameters": [
+          {
+            "name": "failover-ip",
+            "in": "path",
+            "required": true,
+            "description": "Failover IPv4 address or failover IPv6 net address, e.g. 123.123.123.123 or 2a01:4f8:fff1::.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "123.123.123.123",
+                "2a01:4f8:fff1::"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Failover object without routing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "failover"
+                  ],
+                  "properties": {
+                    "failover": {
+                      "$ref": "#/components/schemas/FailoverIp"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: Failover IP address not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Documented error codes: `FAILOVER_LOCKED`: Deleting the failover IP routing is blocked due to another active request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `FAILOVER_FAILED`: Due to an internal error deleting the failover IP routing failed; `FAILOVER_NOT_COMPLETE`: Due to an internal error deleting the failover IP routing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 50,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "Failover IP address not found"
+          },
+          {
+            "status": 409,
+            "code": "FAILOVER_LOCKED",
+            "description": "Deleting the failover IP routing is blocked due to another active request"
+          },
+          {
+            "status": 500,
+            "code": "FAILOVER_FAILED",
+            "description": "Due to an internal error deleting the failover IP routing failed"
+          },
+          {
+            "status": 500,
+            "code": "FAILOVER_NOT_COMPLETE",
+            "description": "Due to an internal error deleting the failover IP routing failed"
+          }
+        ]
+      }
+    },
+    "/rdns/{ip}": {
+      "get": {
+        "operationId": "robot_get_rdns",
+        "tags": [
+          "rdns"
+        ],
+        "summary": "Get the reverse DNS entry of an IP",
+        "description": "Query the current reverse DNS entry (PTR record) for one IP address.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-rdns-ip"
+        },
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "description": "IP address of the reverse DNS entry, e.g. 123.123.123.123.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "123.123.123.123"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reverse DNS entry.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "rdns"
+                  ],
+                  "properties": {
+                    "rdns": {
+                      "$ref": "#/components/schemas/Rdns"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `IP_NOT_FOUND`: The IP address {ip} was not found; `RDNS_NOT_FOUND`: The IP address {ip} has no reverse DNS entry yet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "IP_NOT_FOUND",
+            "description": "The IP address {ip} was not found"
+          },
+          {
+            "status": 404,
+            "code": "RDNS_NOT_FOUND",
+            "description": "The IP address {ip} has no reverse DNS entry yet"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "robot_set_rdns",
+        "tags": [
+          "rdns"
+        ],
+        "summary": "Create or update a reverse DNS entry",
+        "description": "Update/create a reverse DNS entry (PTR record) for one IP. Returns 201 Created when the entry was created and 200 OK when it was updated.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#post-rdns-ip"
+        },
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "description": "IP address of the reverse DNS entry, e.g. 123.123.123.123.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "123.123.123.123"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "title": "SetRdnsRequest",
+                "type": "object",
+                "required": [
+                  "ptr"
+                ],
+                "properties": {
+                  "ptr": {
+                    "type": "string",
+                    "description": "PTR record.",
+                    "examples": [
+                      "testen.de"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reverse DNS entry updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "rdns"
+                  ],
+                  "properties": {
+                    "rdns": {
+                      "$ref": "#/components/schemas/Rdns"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Reverse DNS entry created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "rdns"
+                  ],
+                  "properties": {
+                    "rdns": {
+                      "$ref": "#/components/schemas/Rdns"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Documented error codes: `INVALID_INPUT`: Invalid input parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `IP_NOT_FOUND`: The IP address {ip} was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `RDNS_CREATE_FAILED`: Creating the reverse DNS entry failed due to an internal error; `RDNS_UPDATE_FAILED`: Updating the reverse DNS entry failed due to an internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 400,
+            "code": "INVALID_INPUT",
+            "description": "Invalid input parameters"
+          },
+          {
+            "status": 404,
+            "code": "IP_NOT_FOUND",
+            "description": "The IP address {ip} was not found"
+          },
+          {
+            "status": 500,
+            "code": "RDNS_CREATE_FAILED",
+            "description": "Creating the reverse DNS entry failed due to an internal error"
+          },
+          {
+            "status": 500,
+            "code": "RDNS_UPDATE_FAILED",
+            "description": "Updating the reverse DNS entry failed due to an internal error"
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "robot_delete_rdns",
+        "tags": [
+          "rdns"
+        ],
+        "summary": "Delete a reverse DNS entry",
+        "description": "Delete reverse DNS entry for one IP.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#delete-rdns-ip"
+        },
+        "parameters": [
+          {
+            "name": "ip",
+            "in": "path",
+            "required": true,
+            "description": "IP address of the reverse DNS entry, e.g. 123.123.123.123.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "123.123.123.123"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK. The docs state \"No output\" for this endpoint (empty response body)."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `IP_NOT_FOUND`: The IP address {ip} was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `RDNS_DELETE_FAILED`: Deleting the reverse DNS entry failed due to an internal error; `RDNS_UPDATE_FAILED`: Updating the reverse DNS entry failed due to an internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "IP_NOT_FOUND",
+            "description": "The IP address {ip} was not found"
+          },
+          {
+            "status": 500,
+            "code": "RDNS_DELETE_FAILED",
+            "description": "Deleting the reverse DNS entry failed due to an internal error"
+          },
+          {
+            "status": 500,
+            "code": "RDNS_UPDATE_FAILED",
+            "description": "Updating the reverse DNS entry failed due to an internal error"
+          }
+        ]
+      }
+    },
+    "/traffic": {
+      "post": {
+        "operationId": "robot_query_traffic",
+        "tags": [
+          "traffic"
+        ],
+        "summary": "Query traffic statistics",
+        "description": "Read-only query, documented as POST. Query traffic data of IPs and subnets in GB. Query types: \"day\" (hourly aggregated data within a day), \"month\" (daily aggregated data within a month) and \"year\" (monthly aggregated data within a year). Traffic data is only available once the specified hour, day or month has passed. `from`/`to` syntax: day `[YYYY]-[MM]-[DD]T[H]` (e.g. 2010-09-01T00), month `[YYYY]-[MM]-[DD]` (e.g. 2010-09-01), year `[YYYY]-[MM]` (e.g. 2010-09). IP addresses or subnets without traffic data are omitted in the response. With `single_values=true` the data is grouped by hours (day), days (month) or months (year) instead of summed. Pass single IPs as `ip[]` and subnets as `subnet[]`; each docs example uses only one of the two.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#post-traffic"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "title": "QueryTrafficRequest",
+                "type": "object",
+                "required": [
+                  "type",
+                  "from",
+                  "to"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "Type of traffic query.",
+                    "enum": [
+                      "day",
+                      "month",
+                      "year"
+                    ]
+                  },
+                  "from": {
+                    "type": "string",
+                    "description": "Date/Time from; syntax depends on `type` (see operation description).",
+                    "examples": [
+                      "2019-01-01"
+                    ]
+                  },
+                  "to": {
+                    "type": "string",
+                    "description": "Date/Time to; syntax depends on `type` (see operation description).",
+                    "examples": [
+                      "2019-01-07"
+                    ]
+                  },
+                  "ip[]": {
+                    "type": "array",
+                    "description": "One or more IP addresses. Sent as repeated `ip[]=<address>` fields.",
+                    "items": {
+                      "type": "string",
+                      "examples": [
+                        "123.123.123.123"
+                      ]
+                    }
+                  },
+                  "subnet[]": {
+                    "type": "array",
+                    "description": "One or more subnet addresses. Sent as repeated `subnet[]=<net address>` fields.",
+                    "items": {
+                      "type": "string",
+                      "examples": [
+                        "2a01:4f8:61:41a2::"
+                      ]
+                    }
+                  },
+                  "single_values": {
+                    "type": "boolean",
+                    "description": "If set to \"true\" the traffic data is returned not as a sum over the whole interval but grouped by hour, day or month (optional)."
+                  }
+                },
+                "x-unverified": true
+              },
+              "encoding": {
+                "ip[]": {
+                  "style": "form",
+                  "explode": true
+                },
+                "subnet[]": {
+                  "style": "form",
+                  "explode": true
+                }
+              }
+            }
+          },
+          "description": "Pass `ip[]` or `subnet[]`. The docs list both without marking either as optional, and each example uses only one of them, so whether both can be combined in one request is not documented."
+        },
+        "responses": {
+          "200": {
+            "description": "Traffic data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "traffic"
+                  ],
+                  "properties": {
+                    "traffic": {
+                      "$ref": "#/components/schemas/TrafficResult"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Documented error codes: `INVALID_INPUT`: Invalid input parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: No IP addresses or subnets found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `INTERNAL_ERROR`: Traffic query failed due to an internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 200,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 400,
+            "code": "INVALID_INPUT",
+            "description": "Invalid input parameters"
+          },
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "No IP addresses or subnets found"
+          },
+          {
+            "status": 500,
+            "code": "INTERNAL_ERROR",
+            "description": "Traffic query failed due to an internal error"
+          }
+        ]
+      }
+    },
+    "/key": {
+      "get": {
+        "operationId": "robot_list_ssh_keys",
+        "tags": [
+          "key"
+        ],
+        "summary": "List SSH keys",
+        "description": "Query all SSH keys stored in Robot (name, fingerprint, algorithm, size, OpenSSH data, creation date). If nothing is found, the docs list HTTP 404 `NOT_FOUND` (\"No keys found\").",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-key"
+        },
+        "responses": {
+          "200": {
+            "description": "Array of key objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "key"
+                    ],
+                    "properties": {
+                      "key": {
+                        "$ref": "#/components/schemas/SshKey"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: No keys found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "No keys found"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "robot_create_ssh_key",
+        "tags": [
+          "key"
+        ],
+        "summary": "Add an SSH key",
+        "description": "Add a new SSH key. Returns 201 Created with the stored key, including the fingerprint used to reference it elsewhere (e.g. `authorized_key[]` of robot_activate_rescue).",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#post-key"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "title": "CreateSshKeyRequest",
+                "type": "object",
+                "required": [
+                  "name",
+                  "data"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "SSH key name.",
+                    "examples": [
+                      "NewKey"
+                    ]
+                  },
+                  "data": {
+                    "type": "string",
+                    "description": "SSH key data in OpenSSH or SSH2 format.",
+                    "examples": [
+                      "ssh-ed25519 AAAAC3NzaC1 ..."
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Key created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "key"
+                  ],
+                  "properties": {
+                    "key": {
+                      "$ref": "#/components/schemas/SshKey"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Documented error codes: `INVALID_INPUT`: Invalid input parameters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "409": {
+            "description": "Documented error codes: `KEY_ALREADY_EXISTS`: The supplied key already exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `KEY_CREATE_FAILED`: Adding the key failed due to an internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 200,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 400,
+            "code": "INVALID_INPUT",
+            "description": "Invalid input parameters"
+          },
+          {
+            "status": 409,
+            "code": "KEY_ALREADY_EXISTS",
+            "description": "The supplied key already exists"
+          },
+          {
+            "status": 500,
+            "code": "KEY_CREATE_FAILED",
+            "description": "Adding the key failed due to an internal error"
+          }
+        ]
+      }
+    },
+    "/key/{fingerprint}": {
+      "delete": {
+        "operationId": "robot_delete_ssh_key",
+        "tags": [
+          "key"
+        ],
+        "summary": "Delete an SSH key",
+        "description": "Remove public key, identified by its fingerprint.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#delete-key-fingerprint"
+        },
+        "parameters": [
+          {
+            "name": "fingerprint",
+            "in": "path",
+            "required": true,
+            "description": "SSH key fingerprint as returned by the SSH key endpoints.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "15:28:b0:03:95:f0:77:b3:10:56:15:6b:77:22:a5:bb"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK. The docs state \"No output\" for this endpoint (empty response body)."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: Key not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Documented error codes: `KEY_DELETE_FAILED`: Deleting the key failed due do an internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 200,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "Key not found"
+          },
+          {
+            "status": 500,
+            "code": "KEY_DELETE_FAILED",
+            "description": "Deleting the key failed due do an internal error"
+          }
+        ]
+      }
+    },
+    "/firewall/{server-id}": {
+      "get": {
+        "operationId": "robot_get_firewall",
+        "tags": [
+          "firewall"
+        ],
+        "summary": "Get firewall configuration of a server",
+        "description": "Get the firewall configuration for a server: status, IPv6 filter flag, Hetzner services whitelisting, switch port and the input/output rules.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-firewall-server-id"
+        },
+        "parameters": [
+          {
+            "name": "server-id",
+            "in": "path",
+            "required": true,
+            "description": "Server ID (server number), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Firewall configuration.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "firewall"
+                  ],
+                  "properties": {
+                    "firewall": {
+                      "$ref": "#/components/schemas/Firewall"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server with ID {server-id} not found; `FIREWALL_PORT_NOT_FOUND`: Switch port not found; `FIREWALL_NOT_AVAILABLE`: Firewall configuration is not available for this server.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server with ID {server-id} not found"
+          },
+          {
+            "status": 404,
+            "code": "FIREWALL_PORT_NOT_FOUND",
+            "description": "Switch port not found"
+          },
+          {
+            "status": 404,
+            "code": "FIREWALL_NOT_AVAILABLE",
+            "description": "Firewall configuration is not available for this server"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "robot_update_firewall",
+        "tags": [
+          "firewall"
+        ],
+        "summary": "Apply a new firewall configuration",
+        "description": "Apply a new firewall configuration. Send either `status`, `whitelist_hos` and `rules` (plus optional `filter_ipv6`), or `template_id`, which is not possible in combination with `whitelist_hos` and `rules`. Rules use `rules[{direction}][{rule index}][{rule field}]={rule field data}` with direction `input` (incoming) or `output` (outgoing). IPv6 limitations: ICMPv6 cannot be filtered and is always allowed; rules with IP version ipv6 or without IP version cannot filter on source or destination IP; without IP version no protocol can be filtered. The docs example response shows `status: \"in process\"`.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#post-firewall-server-id"
+        },
+        "parameters": [
+          {
+            "name": "server-id",
+            "in": "path",
+            "required": true,
+            "description": "Server ID (server number), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "title": "UpdateFirewallRequest",
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "description": "Change the status of the firewall ('active' or 'disabled').",
+                    "enum": [
+                      "active",
+                      "disabled"
+                    ]
+                  },
+                  "filter_ipv6": {
+                    "type": "boolean",
+                    "description": "Activate or deactivate the IPv6 filter ('true' or 'false', optional)."
+                  },
+                  "whitelist_hos": {
+                    "type": "boolean",
+                    "description": "Change the flag of Hetzner services whitelisting ('true' or 'false')."
+                  },
+                  "rules": {
+                    "type": "object",
+                    "description": "Firewall rules, sent as `rules[input][0][name]=...&rules[input][0][action]=accept&rules[output][0][action]=accept`.",
+                    "properties": {
+                      "input": {
+                        "type": "array",
+                        "description": "Rules to filter incoming packets.",
+                        "items": {
+                          "type": "object",
+                          "description": "One firewall rule sent as `rules[{direction}][{rule index}][{rule field}]={rule field data}`. All rule data except 'action' is optional; omitted rule fields will have the value null and act like a wildcard.",
+                          "required": [
+                            "action"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "Name for rule."
+                            },
+                            "ip_version": {
+                              "type": "string",
+                              "description": "IP version ('ipv4', 'ipv6').",
+                              "enum": [
+                                "ipv4",
+                                "ipv6"
+                              ]
+                            },
+                            "dst_ip": {
+                              "type": "string",
+                              "description": "Destination IPv4 address (only usable in combination with ip_version 'ipv4')."
+                            },
+                            "src_ip": {
+                              "type": "string",
+                              "description": "Source IPv4 address (only usable in combination with ip_version 'ipv4')."
+                            },
+                            "dst_port": {
+                              "type": "string",
+                              "description": "Destination TCP/UDP port."
+                            },
+                            "src_port": {
+                              "type": "string",
+                              "description": "Source TCP/UDP port."
+                            },
+                            "protocol": {
+                              "type": "string",
+                              "description": "Protocol.",
+                              "enum": [
+                                "tcp",
+                                "udp",
+                                "gre",
+                                "icmp",
+                                "ipip",
+                                "ah",
+                                "esp"
+                              ]
+                            },
+                            "tcp_flags": {
+                              "type": "string",
+                              "description": "TCP flags."
+                            },
+                            "action": {
+                              "type": "string",
+                              "description": "Action.",
+                              "enum": [
+                                "discard",
+                                "accept"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "output": {
+                        "type": "array",
+                        "description": "Rules to filter outgoing packets.",
+                        "items": {
+                          "type": "object",
+                          "description": "One firewall rule sent as `rules[{direction}][{rule index}][{rule field}]={rule field data}`. All rule data except 'action' is optional; omitted rule fields will have the value null and act like a wildcard.",
+                          "required": [
+                            "action"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "Name for rule."
+                            },
+                            "ip_version": {
+                              "type": "string",
+                              "description": "IP version ('ipv4', 'ipv6').",
+                              "enum": [
+                                "ipv4",
+                                "ipv6"
+                              ]
+                            },
+                            "dst_ip": {
+                              "type": "string",
+                              "description": "Destination IPv4 address (only usable in combination with ip_version 'ipv4')."
+                            },
+                            "src_ip": {
+                              "type": "string",
+                              "description": "Source IPv4 address (only usable in combination with ip_version 'ipv4')."
+                            },
+                            "dst_port": {
+                              "type": "string",
+                              "description": "Destination TCP/UDP port."
+                            },
+                            "src_port": {
+                              "type": "string",
+                              "description": "Source TCP/UDP port."
+                            },
+                            "protocol": {
+                              "type": "string",
+                              "description": "Protocol.",
+                              "enum": [
+                                "tcp",
+                                "udp",
+                                "gre",
+                                "icmp",
+                                "ipip",
+                                "ah",
+                                "esp"
+                              ]
+                            },
+                            "tcp_flags": {
+                              "type": "string",
+                              "description": "TCP flags."
+                            },
+                            "action": {
+                              "type": "string",
+                              "description": "Action.",
+                              "enum": [
+                                "discard",
+                                "accept"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "template_id": {
+                    "type": "integer",
+                    "description": "Template ID (not possible in combination with whitelist_hos and rules)."
+                  }
+                },
+                "x-unverified": true
+              },
+              "encoding": {
+                "rules": {
+                  "style": "deepObject",
+                  "explode": true,
+                  "x-wire-format": "rules[{direction}][{rule index}][{rule field}]={rule field data}"
+                }
+              }
+            }
+          },
+          "description": "All data must be encoded as application/x-www-form-urlencoded. The docs mark only `filter_ipv6` as optional, but `template_id` cannot be combined with `whitelist_hos` and `rules`, so no field is marked required here."
+        },
+        "responses": {
+          "200": {
+            "description": "Firewall configuration being applied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "firewall"
+                  ],
+                  "properties": {
+                    "firewall": {
+                      "$ref": "#/components/schemas/Firewall"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server with ID {server-id} not found; `FIREWALL_PORT_NOT_FOUND`: Switch port not found; `FIREWALL_NOT_AVAILABLE`: Firewall configuration is not available for this server; `FIREWALL_TEMPLATE_NOT_FOUND`: Template with ID {template_id} not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Documented error codes: `FIREWALL_IN_PROCESS`: The firewall cannot be updated because a update is currently running; `FIREWALL_RULE_LIMIT_EXCEEDED`: The firewall rule limit is exceeded; `FIREWALL_CANNOT_BE_DISABLED`: The firewall cannot be disabled because internal rules are set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server with ID {server-id} not found"
+          },
+          {
+            "status": 404,
+            "code": "FIREWALL_PORT_NOT_FOUND",
+            "description": "Switch port not found"
+          },
+          {
+            "status": 404,
+            "code": "FIREWALL_NOT_AVAILABLE",
+            "description": "Firewall configuration is not available for this server"
+          },
+          {
+            "status": 404,
+            "code": "FIREWALL_TEMPLATE_NOT_FOUND",
+            "description": "Template with ID {template_id} not found"
+          },
+          {
+            "status": 409,
+            "code": "FIREWALL_IN_PROCESS",
+            "description": "The firewall cannot be updated because a update is currently running"
+          },
+          {
+            "status": 409,
+            "code": "FIREWALL_RULE_LIMIT_EXCEEDED",
+            "description": "The firewall rule limit is exceeded"
+          },
+          {
+            "status": 409,
+            "code": "FIREWALL_CANNOT_BE_DISABLED",
+            "description": "The firewall cannot be disabled because internal rules are set"
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "robot_delete_firewall",
+        "tags": [
+          "firewall"
+        ],
+        "summary": "Clear the firewall configuration of a server",
+        "description": "Clear firewall configuration of a server. The docs example response shows `status: \"in process\"` and empty `rules`.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#delete-firewall-server-id"
+        },
+        "parameters": [
+          {
+            "name": "server-id",
+            "in": "path",
+            "required": true,
+            "description": "Server ID (server number), e.g. 321. The docs also accept the server's main IPv4 address in this path segment, but mark that form as deprecated.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                321
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Firewall configuration being cleared.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "firewall"
+                  ],
+                  "properties": {
+                    "firewall": {
+                      "$ref": "#/components/schemas/Firewall"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `SERVER_NOT_FOUND`: Server with ID {server-id} not found; `FIREWALL_PORT_NOT_FOUND`: Switch port not found; `FIREWALL_NOT_AVAILABLE`: Firewall configuration is not available for this server.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Documented error codes: `FIREWALL_IN_PROCESS`: The firewall cannot be updated because a update is currently running; `FIREWALL_RULE_LIMIT_EXCEEDED`: The firewall rule limit is exceeded; `FIREWALL_CANNOT_BE_DISABLED`: The firewall cannot be disabled because internal rules are set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "SERVER_NOT_FOUND",
+            "description": "Server with ID {server-id} not found"
+          },
+          {
+            "status": 404,
+            "code": "FIREWALL_PORT_NOT_FOUND",
+            "description": "Switch port not found"
+          },
+          {
+            "status": 404,
+            "code": "FIREWALL_NOT_AVAILABLE",
+            "description": "Firewall configuration is not available for this server"
+          },
+          {
+            "status": 409,
+            "code": "FIREWALL_IN_PROCESS",
+            "description": "The firewall cannot be updated because a update is currently running"
+          },
+          {
+            "status": 409,
+            "code": "FIREWALL_RULE_LIMIT_EXCEEDED",
+            "description": "The firewall rule limit is exceeded"
+          },
+          {
+            "status": 409,
+            "code": "FIREWALL_CANNOT_BE_DISABLED",
+            "description": "The firewall cannot be disabled because internal rules are set"
+          }
+        ]
+      }
+    },
+    "/vswitch": {
+      "get": {
+        "operationId": "robot_list_vswitches",
+        "tags": [
+          "vswitch"
+        ],
+        "summary": "List vSwitches",
+        "description": "Query data of all vSwitches (ID, name, VLAN ID, cancellation status). Unlike most Robot endpoints, the array items are not wrapped in a key. The docs list no endpoint-specific error codes.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-vswitch"
+        },
+        "responses": {
+          "200": {
+            "description": "Array of vSwitch objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "description": "vSwitches.",
+                  "items": {
+                    "$ref": "#/components/schemas/VSwitchSummary"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        }
+      }
+    },
+    "/vswitch/{vswitch-id}": {
+      "get": {
+        "operationId": "robot_get_vswitch",
+        "tags": [
+          "vswitch"
+        ],
+        "summary": "Get a vSwitch",
+        "description": "Query data of a specific vSwitch, including attached servers (with per-server status ready/in process/failed), subnets and Cloud networks. The response is not wrapped in a key.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-vswitch-vswitch-id"
+        },
+        "parameters": [
+          {
+            "name": "vswitch-id",
+            "in": "path",
+            "required": true,
+            "description": "vSwitch ID, e.g. 4321.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                4321
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "vSwitch object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VSwitch"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: vSwitch not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "vSwitch not found"
+          }
+        ]
+      }
+    },
+    "/order/server_market/product": {
+      "get": {
+        "operationId": "robot_list_market_products",
+        "tags": [
+          "server_market"
+        ],
+        "summary": "List server auction products",
+        "description": "Product overview of currently offered server market (server auction) products. Prices are decimal strings; the field docs say \"in euros\", while the ordering notes state that prices are always in the currency of the account and, since 28 March 2022, exclude the \"Primary IPv4\" addon (listed in `orderable_addons`, e.g. `primary_ipv4`). Read-only; ordering endpoints are intentionally not part of this spec. The docs ask to activate ordering in Robot (\"Administration; Settings; Web Service Settings; Ordering\") before using the webservice for ordering servers; they do not say whether this also applies to the product endpoints. If nothing is found, the docs list HTTP 404 `NOT_FOUND` (\"No products found\").",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-order-server_market-product"
+        },
+        "responses": {
+          "200": {
+            "description": "Array of product objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "product"
+                    ],
+                    "properties": {
+                      "product": {
+                        "$ref": "#/components/schemas/MarketProduct"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: No products found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "No products found"
+          }
+        ]
+      }
+    },
+    "/order/server_market/product/{product-id}": {
+      "get": {
+        "operationId": "robot_get_market_product",
+        "tags": [
+          "server_market"
+        ],
+        "summary": "Get a server auction product",
+        "description": "Query a specific server market product. Prices are decimal strings; the field docs say \"in euros\", while the ordering notes state that prices are always in the currency of the account and, since 28 March 2022, exclude the \"Primary IPv4\" addon (listed in `orderable_addons`, e.g. `primary_ipv4`). Read-only; ordering endpoints are intentionally not part of this spec. The docs ask to activate ordering in Robot (\"Administration; Settings; Web Service Settings; Ordering\") before using the webservice for ordering servers; they do not say whether this also applies to the product endpoints.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-order-server_market-product-product-id"
+        },
+        "parameters": [
+          {
+            "name": "product-id",
+            "in": "path",
+            "required": true,
+            "description": "Server market product ID, e.g. 282323.",
+            "schema": {
+              "type": "integer",
+              "examples": [
+                282323
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "product"
+                  ],
+                  "properties": {
+                    "product": {
+                      "$ref": "#/components/schemas/MarketProduct"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: Product not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "Product not found"
+          }
+        ]
+      }
+    },
+    "/order/server/product": {
+      "get": {
+        "operationId": "robot_list_server_products",
+        "tags": [
+          "order"
+        ],
+        "summary": "List standard dedicated server products",
+        "description": "Product overview of currently offered standard server products, optionally filtered by monthly price, one-time fee and location. Prices are decimal strings; the field docs say \"in euros\", while the ordering notes state that prices are always in the currency of the account and, since 28 March 2022, exclude the \"Primary IPv4\" addon (listed in `orderable_addons`, e.g. `primary_ipv4`). Read-only; ordering endpoints are intentionally not part of this spec. The docs ask to activate ordering in Robot (\"Administration; Settings; Web Service Settings; Ordering\") before using the webservice for ordering servers; they do not say whether this also applies to the product endpoints. If nothing is found, the docs list HTTP 404 `NOT_FOUND` (\"No products found\").",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-order-server-product"
+        },
+        "parameters": [
+          {
+            "name": "min_price",
+            "in": "query",
+            "required": false,
+            "description": "Minimum monthly price (optional). The docs do not state the number format or whether net or gross prices are compared.",
+            "schema": {
+              "type": "number"
+            },
+            "x-unverified": true
+          },
+          {
+            "name": "max_price",
+            "in": "query",
+            "required": false,
+            "description": "Maximum monthly price (optional). The docs do not state the number format or whether net or gross prices are compared.",
+            "schema": {
+              "type": "number"
+            },
+            "x-unverified": true
+          },
+          {
+            "name": "min_price_setup",
+            "in": "query",
+            "required": false,
+            "description": "Minimum one time fee (optional). The docs do not state the number format or whether net or gross prices are compared.",
+            "schema": {
+              "type": "number"
+            },
+            "x-unverified": true
+          },
+          {
+            "name": "max_price_setup",
+            "in": "query",
+            "required": false,
+            "description": "Maximum one time fee (optional). The docs do not state the number format or whether net or gross prices are compared.",
+            "schema": {
+              "type": "number"
+            },
+            "x-unverified": true
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "description": "The desired location (optional), e.g. FSN1.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "FSN1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Array of product objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "product"
+                    ],
+                    "properties": {
+                      "product": {
+                        "$ref": "#/components/schemas/ServerProduct"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: No products found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "No products found"
+          }
+        ]
+      }
+    },
+    "/order/server/product/{product-id}": {
+      "get": {
+        "operationId": "robot_get_server_product",
+        "tags": [
+          "order"
+        ],
+        "summary": "Get a standard dedicated server product",
+        "description": "Query a specific server product. Prices are decimal strings; the field docs say \"in euros\", while the ordering notes state that prices are always in the currency of the account and, since 28 March 2022, exclude the \"Primary IPv4\" addon (listed in `orderable_addons`, e.g. `primary_ipv4`). Read-only; ordering endpoints are intentionally not part of this spec. The docs ask to activate ordering in Robot (\"Administration; Settings; Web Service Settings; Ordering\") before using the webservice for ordering servers; they do not say whether this also applies to the product endpoints.",
+        "externalDocs": {
+          "description": "Robot webservice documentation",
+          "url": "https://robot.hetzner.com/doc/webservice/en.html#get-order-server-product-product-id"
+        },
+        "parameters": [
+          {
+            "name": "product-id",
+            "in": "path",
+            "required": true,
+            "description": "Standard server product ID, e.g. EX40.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "EX40"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product object.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "product"
+                  ],
+                  "properties": {
+                    "product": {
+                      "$ref": "#/components/schemas/ServerProduct"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/RateLimitExceeded"
+          },
+          "404": {
+            "description": "Documented error codes: `NOT_FOUND`: Product not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "x-rate-limit": {
+          "requests": 500,
+          "per": "hour"
+        },
+        "x-error-codes": [
+          {
+            "status": 404,
+            "code": "NOT_FOUND",
+            "description": "Product not found"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "RobotBasicAuth": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "HTTP Basic Auth with the Robot webservice user (not the regular Robot account login). The IP from which you attempt to access is blocked for 10 minutes after 3 failed login attempts."
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Authentication failed (HTTP status 401). The docs do not specify a response body. The IP from which you attempt to access will be blocked for 10 minutes after 3 failed login attempts."
+      },
+      "RateLimitExceeded": {
+        "description": "Request limit reached (HTTP status 403, code `RATE_LIMIT_EXCEEDED`, with `max_request` and `interval` in seconds).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "Webservice unavailable due to maintenance (HTTP status 503). The docs do not specify a response body."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "description": "Error envelope of the Robot webservice.",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "status",
+              "code",
+              "message"
+            ],
+            "properties": {
+              "status": {
+                "type": "integer",
+                "description": "HTTP Status Code."
+              },
+              "code": {
+                "type": "string",
+                "description": "Specific error code, e.g. `SERVER_NOT_FOUND`."
+              },
+              "message": {
+                "type": "string",
+                "description": "Specific error message."
+              },
+              "missing": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "description": "Only for code `INVALID_INPUT` (status 400): array of missing input parameters or null."
+              },
+              "invalid": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "description": "Only for code `INVALID_INPUT` (status 400): array of invalid input parameters or null."
+              },
+              "max_request": {
+                "type": "integer",
+                "description": "Only for code `RATE_LIMIT_EXCEEDED` (status 403): maximum allowed requests."
+              },
+              "interval": {
+                "type": "integer",
+                "description": "Only for code `RATE_LIMIT_EXCEEDED` (status 403): time interval in seconds."
+              }
+            }
+          }
+        }
+      },
+      "ServerIdentity": {
+        "type": "object",
+        "description": "Server identification fields that the docs repeat in many Robot objects.",
+        "properties": {
+          "server_ip": {
+            "type": "string",
+            "description": "Server main IP address."
+          },
+          "server_ipv6_net": {
+            "type": "string",
+            "description": "Server main IPv6 net address."
+          },
+          "server_number": {
+            "type": "integer",
+            "description": "Server ID."
+          }
+        }
+      },
+      "ServerSubnet": {
+        "type": "object",
+        "description": "Entry of `server.subnet`. The field table only says \"Array of assigned subnets\"; this shape is taken from the docs examples.",
+        "properties": {
+          "ip": {
+            "type": "string",
+            "description": "Subnet address, e.g. `2a01:4f8:111:4221::`."
+          },
+          "mask": {
+            "type": "string",
+            "description": "Prefix length; the docs example shows it as a string, e.g. `\"64\"`."
+          }
+        },
+        "x-unverified": true
+      },
+      "Server": {
+        "type": "object",
+        "description": "Dedicated server as returned by `GET /server`.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ServerIdentity"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "server_name": {
+                "type": "string",
+                "description": "Server name."
+              },
+              "product": {
+                "type": "string",
+                "description": "Server product name."
+              },
+              "dc": {
+                "type": "string",
+                "description": "Data center, e.g. `NBG1-DC1`."
+              },
+              "traffic": {
+                "type": "string",
+                "description": "Free traffic quota, 'unlimited' in case of unlimited traffic."
+              },
+              "status": {
+                "type": "string",
+                "description": "Server status (\"ready\" or \"in process\").",
+                "enum": [
+                  "ready",
+                  "in process"
+                ]
+              },
+              "cancelled": {
+                "type": "boolean",
+                "description": "Status of server cancellation."
+              },
+              "paid_until": {
+                "type": "string",
+                "description": "Paid until date; the examples use `yyyy-MM-dd`, e.g. `2010-09-02`."
+              },
+              "ip": {
+                "type": "array",
+                "description": "Array of assigned single IP addresses.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "subnet": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "description": "Array of assigned subnets (null in the docs example when there are none).",
+                "items": {
+                  "$ref": "#/components/schemas/ServerSubnet"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ServerDetail": {
+        "type": "object",
+        "description": "Dedicated server as returned by `GET /server/{server-number}`: list fields plus feature availability flags.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Server"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "reset": {
+                "type": "boolean",
+                "description": "Flag of reset system availability."
+              },
+              "rescue": {
+                "type": "boolean",
+                "description": "Flag of Rescue System availability."
+              },
+              "vnc": {
+                "type": "boolean",
+                "description": "Flag of VNC installation availability."
+              },
+              "windows": {
+                "type": "boolean",
+                "description": "Flag of Windows installation availability."
+              },
+              "plesk": {
+                "type": "boolean",
+                "description": "Flag of Plesk installation availability."
+              },
+              "cpanel": {
+                "type": "boolean",
+                "description": "Flag of cPanel installation availability."
+              },
+              "wol": {
+                "type": "boolean",
+                "description": "Flag of Wake On Lan availability."
+              },
+              "hot_swap": {
+                "type": "boolean",
+                "description": "Flag of Hot Swap availability."
+              },
+              "linked_storagebox": {
+                "type": "integer",
+                "description": "Linked Storage Box ID."
+              }
+            }
+          }
+        ]
+      },
+      "ResetOptions": {
+        "type": "object",
+        "description": "Reset options of a server.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ServerIdentity"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "array",
+                "description": "Available reset options. Values shown in the docs: `sw`, `hw`, `man`, `power`, `power_long`.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "operating_status": {
+                "type": "string",
+                "description": "Current operating status of the server (docs examples: `running`, `not supported`)."
+              }
+            }
+          }
+        ]
+      },
+      "ResetResult": {
+        "type": "object",
+        "description": "Result of an executed reset.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ServerIdentity"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "Executed reset option."
+              }
+            }
+          }
+        ]
+      },
+      "RescueConfig": {
+        "type": "object",
+        "description": "Rescue System boot configuration.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ServerIdentity"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "os": {
+                "description": "Array of available operating systems (e.g. `linux`, `vkvm`) or the active operating system.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "arch": {
+                "description": "Array of available architectures or the active architecture. Deprecated in the docs.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "deprecated": true
+              },
+              "active": {
+                "type": "boolean",
+                "description": "Current Rescue System status."
+              },
+              "password": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Current Rescue System root password or null."
+              },
+              "authorized_key": {
+                "type": "array",
+                "description": "Authorized public SSH keys (item format not documented)."
+              },
+              "host_key": {
+                "type": "array",
+                "description": "Host keys (item format not documented)."
+              }
+            }
+          }
+        ]
+      },
+      "LinuxConfig": {
+        "type": "object",
+        "description": "Linux installation boot configuration (read-only in this subset).",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ServerIdentity"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "dist": {
+                "description": "Array of available distributions or the active distribution.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "arch": {
+                "description": "Array of available architectures or the active architecture. Deprecated in the docs.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "deprecated": true
+              },
+              "lang": {
+                "description": "Array of available languages or the active language.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "active": {
+                "type": "boolean",
+                "description": "Current Linux installation status."
+              },
+              "password": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Current Linux installation password or null."
+              },
+              "authorized_key": {
+                "type": "array",
+                "description": "Authorized public SSH keys (item format not documented)."
+              },
+              "host_key": {
+                "type": "array",
+                "description": "Host keys (item format not documented)."
+              }
+            }
+          }
+        ]
+      },
+      "VncConfig": {
+        "type": "object",
+        "description": "VNC installation boot configuration (read-only in this subset).",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ServerIdentity"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "dist": {
+                "description": "Array of available distributions or the active distribution.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "arch": {
+                "description": "Array of available architectures or the active architecture. Deprecated in the docs.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "deprecated": true
+              },
+              "lang": {
+                "description": "Array of available languages or the active language.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "active": {
+                "type": "boolean",
+                "description": "Current VNC installation status."
+              },
+              "password": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Current VNC installation password or null."
+              }
+            }
+          }
+        ]
+      },
+      "WindowsConfig": {
+        "type": "object",
+        "description": "Windows installation boot configuration (read-only in this subset).",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ServerIdentity"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "dist": {
+                "description": "Array of available distributions or the active distribution (null in the `GET /boot` example). Deprecated in the docs.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "deprecated": true
+              },
+              "arch": {
+                "description": "Array of available architectures or the active architecture. Deprecated in the docs.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "deprecated": true
+              },
+              "os": {
+                "description": "Array of available operating systems or the active operating system.",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "lang": {
+                "description": "Array of available languages or the active language (null in the `GET /boot` example).",
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "active": {
+                "type": "boolean",
+                "description": "Current Windows installation status."
+              },
+              "password": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Current Windows installation password or null."
+              }
+            }
+          }
+        ]
+      },
+      "BootConfig": {
+        "type": "object",
+        "description": "Boot configuration status of a server. There can be only one configuration active at any time for one server.",
+        "properties": {
+          "rescue": {
+            "$ref": "#/components/schemas/RescueConfig"
+          },
+          "linux": {
+            "$ref": "#/components/schemas/LinuxConfig"
+          },
+          "vnc": {
+            "$ref": "#/components/schemas/VncConfig"
+          },
+          "windows": {
+            "$ref": "#/components/schemas/WindowsConfig"
+          }
+        }
+      },
+      "IpAddress": {
+        "type": "object",
+        "description": "Single IP address as returned by `GET /ip`.",
+        "properties": {
+          "ip": {
+            "type": "string",
+            "description": "IP address."
+          },
+          "server_ip": {
+            "type": "string",
+            "description": "Servers main IP address."
+          },
+          "server_number": {
+            "type": "integer",
+            "description": "Server ID."
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "Status of locking."
+          },
+          "separate_mac": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Separate MAC address, if not set null."
+          },
+          "traffic_warnings": {
+            "type": "boolean",
+            "description": "True if traffic warnings are enabled. Deprecated: the docs state that this field will be removed on 12 January 2027.",
+            "deprecated": true
+          },
+          "traffic_hourly": {
+            "type": "integer",
+            "description": "Hourly traffic limit in MB. Deprecated: the docs state that this field will be removed on 12 January 2027.",
+            "deprecated": true
+          },
+          "traffic_daily": {
+            "type": "integer",
+            "description": "Daily traffic limit in MB. Deprecated: the docs state that this field will be removed on 12 January 2027.",
+            "deprecated": true
+          },
+          "traffic_monthly": {
+            "type": "integer",
+            "description": "Monthly traffic limit in GB. Deprecated: the docs state that this field will be removed on 12 January 2027.",
+            "deprecated": true
+          }
+        }
+      },
+      "IpAddressDetail": {
+        "type": "object",
+        "description": "Single IP address as returned by `GET /ip/{ip}`.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/IpAddress"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "gateway": {
+                "type": "string",
+                "description": "Gateway."
+              },
+              "mask": {
+                "type": "integer",
+                "description": "Subnet mask in CIDR notation."
+              },
+              "broadcast": {
+                "type": "string",
+                "description": "Broadcast address."
+              }
+            }
+          }
+        ]
+      },
+      "Subnet": {
+        "type": "object",
+        "description": "Subnet.",
+        "properties": {
+          "ip": {
+            "type": "string",
+            "description": "IP address."
+          },
+          "mask": {
+            "type": "integer",
+            "description": "Subnet mask in CIDR notation."
+          },
+          "gateway": {
+            "type": "string",
+            "description": "Subnet gateway."
+          },
+          "server_ip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Servers main IP address (null in one docs example)."
+          },
+          "server_number": {
+            "type": "integer",
+            "description": "Server ID."
+          },
+          "failover": {
+            "type": "boolean",
+            "description": "True if subnet is a failover subnet."
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "Status of locking."
+          },
+          "traffic_warnings": {
+            "type": "boolean",
+            "description": "True if traffic warnings are enabled. Deprecated: the docs state that this field will be removed on 12 January 2027.",
+            "deprecated": true
+          },
+          "traffic_hourly": {
+            "type": "integer",
+            "description": "Hourly traffic limit in MB. Deprecated: the docs state that this field will be removed on 12 January 2027.",
+            "deprecated": true
+          },
+          "traffic_daily": {
+            "type": "integer",
+            "description": "Daily traffic limit in MB. Deprecated: the docs state that this field will be removed on 12 January 2027.",
+            "deprecated": true
+          },
+          "traffic_monthly": {
+            "type": "integer",
+            "description": "Monthly traffic limit in GB. Deprecated: the docs state that this field will be removed on 12 January 2027.",
+            "deprecated": true
+          }
+        }
+      },
+      "FailoverIp": {
+        "type": "object",
+        "description": "Failover IP address or failover IPv6 net.",
+        "properties": {
+          "ip": {
+            "type": "string",
+            "description": "Failover net address."
+          },
+          "netmask": {
+            "type": "string",
+            "description": "Failover netmask, e.g. `255.255.255.255` or `ffff:ffff:ffff:ffff::`."
+          },
+          "server_ip": {
+            "type": "string",
+            "description": "Main IP of related server."
+          },
+          "server_ipv6_net": {
+            "type": "string",
+            "description": "Main IPv6 net of related server."
+          },
+          "server_number": {
+            "type": "integer",
+            "description": "Server ID."
+          },
+          "active_server_ip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Main IP of current destination server (null after the routing was deleted)."
+          }
+        }
+      },
+      "Rdns": {
+        "type": "object",
+        "description": "Reverse DNS entry.",
+        "properties": {
+          "ip": {
+            "type": "string",
+            "description": "IP address."
+          },
+          "ptr": {
+            "type": "string",
+            "description": "PTR record."
+          }
+        }
+      },
+      "TrafficValues": {
+        "type": "object",
+        "description": "Traffic volume in GB.",
+        "required": [
+          "in",
+          "out",
+          "sum"
+        ],
+        "properties": {
+          "in": {
+            "type": "number",
+            "description": "traffic in (GB)"
+          },
+          "out": {
+            "type": "number",
+            "description": "traffic out (GB)"
+          },
+          "sum": {
+            "type": "number",
+            "description": "traffic sum (GB)"
+          }
+        }
+      },
+      "TrafficResult": {
+        "type": "object",
+        "description": "Traffic query result.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Traffic query type.",
+            "enum": [
+              "day",
+              "month",
+              "year"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "description": "Date/Time from."
+          },
+          "to": {
+            "type": "string",
+            "description": "Date/Time to."
+          },
+          "data": {
+            "type": "object",
+            "description": "Traffic per IP address or subnet; keys are the addresses (subnet keys include the prefix length, e.g. `2a01:4f8:61:41a2::/64`). IP addresses or subnets without traffic data are omitted. Without `single_values` each value holds the totals; with `single_values=true` each value maps interval keys (hours, days or months, e.g. `01`) to totals.",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TrafficValues"
+                },
+                {
+                  "type": "object",
+                  "description": "Values grouped by interval (only with `single_values=true`).",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/TrafficValues"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "SshKey": {
+        "type": "object",
+        "description": "SSH key stored in Robot.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Key name."
+          },
+          "fingerprint": {
+            "type": "string",
+            "description": "Key fingerprint, e.g. `15:28:b0:03:95:f0:77:b3:10:56:15:6b:77:22:a5:bb`."
+          },
+          "type": {
+            "type": "string",
+            "description": "Key algorithm type (docs examples: `ECDSA`, `ED25519`, `RSA`)."
+          },
+          "size": {
+            "type": "integer",
+            "description": "Key size in bits."
+          },
+          "data": {
+            "type": "string",
+            "description": "Key data in OpenSSH format."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "Key creation date (docs type \"Date\"; the examples use `YYYY-MM-DD HH:MM:SS` without time zone, e.g. `2021-12-31 23:59:59`)."
+          }
+        }
+      },
+      "FirewallRule": {
+        "type": "object",
+        "description": "Firewall rule as returned by the API. Omitted rule fields have the value null and act like a wildcard.",
+        "properties": {
+          "ip_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Internet protocol version ('ipv4' or 'ipv6'); null acts as wildcard.",
+            "enum": [
+              "ipv4",
+              "ipv6",
+              null
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Rule name."
+          },
+          "dst_ip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Destination IP address or subnet address (CIDR notation)."
+          },
+          "src_ip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Source IP address or subnet address (CIDR notation)."
+          },
+          "dst_port": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Destination port or port range."
+          },
+          "src_port": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Source port or port range."
+          },
+          "protocol": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Protocol above IP layer."
+          },
+          "tcp_flags": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "TCP flag or logical combination of flags."
+          },
+          "action": {
+            "type": "string",
+            "description": "Action if rule matches ('accept' or 'discard').",
+            "enum": [
+              "accept",
+              "discard"
+            ]
+          }
+        }
+      },
+      "Firewall": {
+        "type": "object",
+        "description": "Firewall configuration of a server.",
+        "properties": {
+          "server_ip": {
+            "type": "string",
+            "description": "Server main IP address."
+          },
+          "server_number": {
+            "type": "integer",
+            "description": "Server ID."
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of firewall (requests set 'active' or 'disabled'; the docs examples also show 'in process')."
+          },
+          "filter_ipv6": {
+            "type": "boolean",
+            "description": "Flag indicating if IPv6 filter is active."
+          },
+          "whitelist_hos": {
+            "type": "boolean",
+            "description": "Flag of Hetzner services whitelisting."
+          },
+          "port": {
+            "type": "string",
+            "description": "Switch port of firewall ('main' or 'kvm').",
+            "enum": [
+              "main",
+              "kvm"
+            ]
+          },
+          "rules": {
+            "type": "object",
+            "description": "Firewall rules (an empty object `{}` in the docs example after the configuration was cleared).",
+            "properties": {
+              "input": {
+                "type": "array",
+                "description": "Rules for incoming packets.",
+                "items": {
+                  "$ref": "#/components/schemas/FirewallRule"
+                }
+              },
+              "output": {
+                "type": "array",
+                "description": "Rules for outgoing packets.",
+                "items": {
+                  "$ref": "#/components/schemas/FirewallRule"
+                }
+              }
+            }
+          }
+        }
+      },
+      "VSwitchSummary": {
+        "type": "object",
+        "description": "vSwitch as returned by `GET /vswitch` (not wrapped in a key).",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "vSwitch ID."
+          },
+          "name": {
+            "type": "string",
+            "description": "vSwitch name."
+          },
+          "vlan": {
+            "type": "integer",
+            "description": "VLAN ID."
+          },
+          "cancelled": {
+            "type": "boolean",
+            "description": "Cancellation status."
+          }
+        }
+      },
+      "VSwitchServer": {
+        "type": "object",
+        "description": "Server attached to a vSwitch. The docs table gives no types for server_ip, server_number and status; types follow the example.",
+        "properties": {
+          "server_ip": {
+            "type": "string",
+            "description": "Server main IP address."
+          },
+          "server_ipv6_net": {
+            "type": "string",
+            "description": "Server main IPv6 net address."
+          },
+          "server_number": {
+            "type": "integer",
+            "description": "Server ID."
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of vSwitch for this server (\"ready\", \"in process\", \"failed\").",
+            "enum": [
+              "ready",
+              "in process",
+              "failed"
+            ]
+          }
+        }
+      },
+      "VSwitchSubnet": {
+        "type": "object",
+        "description": "Subnet attached to a vSwitch.",
+        "properties": {
+          "ip": {
+            "type": "string",
+            "description": "IP address."
+          },
+          "mask": {
+            "type": "integer",
+            "description": "Subnet mask in CIDR notation."
+          },
+          "gateway": {
+            "type": "string",
+            "description": "Gateway."
+          }
+        }
+      },
+      "VSwitchCloudNetwork": {
+        "type": "object",
+        "description": "Cloud network attached to a vSwitch.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Cloud network ID."
+          },
+          "ip": {
+            "type": "string",
+            "description": "IP address."
+          },
+          "mask": {
+            "type": "integer",
+            "description": "Subnet mask in CIDR notation."
+          },
+          "gateway": {
+            "type": "string",
+            "description": "Gateway."
+          }
+        }
+      },
+      "VSwitch": {
+        "type": "object",
+        "description": "vSwitch as returned by `GET /vswitch/{vswitch-id}` (not wrapped in a key).",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/VSwitchSummary"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "server": {
+                "type": "array",
+                "description": "Servers attached to the vSwitch.",
+                "items": {
+                  "$ref": "#/components/schemas/VSwitchServer"
+                }
+              },
+              "subnet": {
+                "type": "array",
+                "description": "Subnets of the vSwitch.",
+                "items": {
+                  "$ref": "#/components/schemas/VSwitchSubnet"
+                }
+              },
+              "cloud_network": {
+                "type": "array",
+                "description": "Cloud networks connected to the vSwitch.",
+                "items": {
+                  "$ref": "#/components/schemas/VSwitchCloudNetwork"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ProductPrice": {
+        "type": "object",
+        "description": "Recurring price as decimal string (e.g. `49.5800`). The field docs say \"in euros\"; the ordering notes add that prices are always in the currency of the account and, since 28 March 2022, exclude the Primary IPv4 addon.",
+        "properties": {
+          "net": {
+            "type": "string",
+            "description": "Monthly price in euros."
+          },
+          "gross": {
+            "type": "string",
+            "description": "Monthly price in euros with VAT."
+          },
+          "hourly_net": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Hourly price in euros, if the product is billed hourly, null otherwise."
+          },
+          "hourly_gross": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Hourly price in euros with VAT, if the product is billed hourly, null otherwise."
+          }
+        }
+      },
+      "ProductSetupPrice": {
+        "type": "object",
+        "description": "One-time setup fee as decimal string.",
+        "properties": {
+          "net": {
+            "type": "string",
+            "description": "One time fee in euros."
+          },
+          "gross": {
+            "type": "string",
+            "description": "One time fee in euros with VAT."
+          }
+        }
+      },
+      "LocationPrice": {
+        "type": "object",
+        "description": "Prices for one location.",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Location, e.g. `FSN1`."
+          },
+          "price": {
+            "$ref": "#/components/schemas/ProductPrice"
+          },
+          "price_setup": {
+            "$ref": "#/components/schemas/ProductSetupPrice"
+          }
+        }
+      },
+      "OrderableAddon": {
+        "type": "object",
+        "description": "Addon that can be ordered together with the product (informational; ordering is not part of this spec).",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Addon ID, e.g. `primary_ipv4`."
+          },
+          "name": {
+            "type": "string",
+            "description": "Addon name."
+          },
+          "location": {
+            "type": "string",
+            "description": "Location (listed in the field table but absent from all docs examples)."
+          },
+          "min": {
+            "type": "integer",
+            "description": "Minimum orderable amount."
+          },
+          "max": {
+            "type": "integer",
+            "description": "Maximum orderable amount."
+          },
+          "prices": {
+            "type": "array",
+            "description": "Prices per location.",
+            "items": {
+              "$ref": "#/components/schemas/LocationPrice"
+            }
+          }
+        }
+      },
+      "ServerProduct": {
+        "type": "object",
+        "description": "Standard dedicated server product.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Product ID, e.g. `EX40`."
+          },
+          "name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "description": {
+            "type": "array",
+            "description": "Textual description.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "traffic": {
+            "type": "string",
+            "description": "Free traffic quota."
+          },
+          "dist": {
+            "type": "array",
+            "description": "Available distributions.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "arch": {
+            "type": "array",
+            "description": "Available distribution architectures. Deprecated in the docs.",
+            "items": {
+              "type": "integer"
+            },
+            "deprecated": true
+          },
+          "lang": {
+            "type": "array",
+            "description": "Available distribution languages.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "location": {
+            "type": "array",
+            "description": "Available locations.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prices": {
+            "type": "array",
+            "description": "Prices per location.",
+            "items": {
+              "$ref": "#/components/schemas/LocationPrice"
+            }
+          },
+          "orderable_addons": {
+            "type": "array",
+            "description": "Orderable addons.",
+            "items": {
+              "$ref": "#/components/schemas/OrderableAddon"
+            }
+          }
+        }
+      },
+      "MarketProduct": {
+        "type": "object",
+        "description": "Server market (server auction) product. Prices are decimal strings; the field docs say \"in euros\", the ordering notes say prices are always in the currency of the account.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Product ID."
+          },
+          "name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "description": {
+            "type": "array",
+            "description": "Textual description.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "traffic": {
+            "type": "string",
+            "description": "Free traffic quota."
+          },
+          "dist": {
+            "type": "array",
+            "description": "Available distributions.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "arch": {
+            "type": "array",
+            "description": "Available distribution architectures. Deprecated in the docs.",
+            "items": {
+              "type": "integer"
+            },
+            "deprecated": true
+          },
+          "lang": {
+            "type": "array",
+            "description": "Available distribution languages.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cpu": {
+            "type": "string",
+            "description": "CPU model name."
+          },
+          "cpu_benchmark": {
+            "type": "integer",
+            "description": "CPU benchmark value."
+          },
+          "memory_size": {
+            "type": "integer",
+            "description": "Main memory size in GB."
+          },
+          "hdd_size": {
+            "type": "integer",
+            "description": "Drive size in GB."
+          },
+          "hdd_text": {
+            "type": "string",
+            "description": "Drive special tags."
+          },
+          "hdd_count": {
+            "type": "integer",
+            "description": "Drive count."
+          },
+          "datacenter": {
+            "type": "string",
+            "description": "Data center."
+          },
+          "network_speed": {
+            "type": "string",
+            "description": "Server network speed."
+          },
+          "price": {
+            "type": "string",
+            "description": "Monthly price in euros."
+          },
+          "price_hourly": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Hourly price in euros, if the product is billed hourly, null otherwise."
+          },
+          "price_setup": {
+            "type": "string",
+            "description": "One time fee in euros."
+          },
+          "price_vat": {
+            "type": "string",
+            "description": "Monthly price in euros with VAT."
+          },
+          "price_hourly_vat": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Hourly price in euros with VAT, if the product is billed hourly, null otherwise."
+          },
+          "price_setup_vat": {
+            "type": "string",
+            "description": "One time fee in euros with VAT."
+          },
+          "fixed_price": {
+            "type": "boolean",
+            "description": "Set to \"true\" if product has a fixed price."
+          },
+          "next_reduce": {
+            "type": "integer",
+            "description": "Countdown until next price reduction in seconds (the docs examples show negative values)."
+          },
+          "next_reduce_date": {
+            "type": "string",
+            "description": "Next price reduction date (examples: `2018-05-01 12:22:00`, no time zone)."
+          },
+          "orderable_addons": {
+            "type": "array",
+            "description": "Orderable addons.",
+            "items": {
+              "$ref": "#/components/schemas/OrderableAddon"
+            }
+          }
+        }
+      }
+    }
+  }
+}

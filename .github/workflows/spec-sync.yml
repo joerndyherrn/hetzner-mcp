@@ -1,0 +1,65 @@
+name: Spec sync
+
+# Daily check of Hetzner's OpenAPI specs. On change: regenerate types and catalog, describe the
+# changes, run the tests and open (or update) a pull request with a changeset.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - id: sync
+        run: pnpm sync:specs
+
+      - if: steps.sync.outputs.changed == 'true'
+        run: pnpm generate && pnpm --silent catalog:diff > pr-body.md
+
+      - id: verify
+        if: steps.sync.outputs.changed == 'true'
+        continue-on-error: true
+        run: pnpm typecheck && pnpm test
+
+      - if: steps.sync.outputs.changed == 'true'
+        run: |
+          {
+            echo
+            echo "Updated specs: ${{ steps.sync.outputs.specs }}"
+            echo "Typecheck and tests: ${{ steps.verify.outcome }}"
+          } >> pr-body.md
+          cat > ".changeset/hetzner-api-$(date +%Y%m%d).md" <<'EOF'
+          ---
+          "@lotse/hetzner-sdk": patch
+          "@lotse/mcp": patch
+          ---
+
+          Update to the latest Hetzner API specs.
+          EOF
+
+      - if: steps.sync.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/spec-sync
+          title: Update Hetzner API specs
+          commit-message: Update Hetzner API specs
+          body-path: pr-body.md
+          add-paths: |
+            specs
+            packages/hetzner-sdk/src/generated
+            packages/hetzner-sdk/catalog
+            .changeset
+          delete-branch: true
