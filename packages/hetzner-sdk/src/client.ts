@@ -141,7 +141,7 @@ export class HetznerClient {
     if (!op) throw new HetznerClientError(`Unknown operation: ${id}`);
     const headers: Record<string, string> = {
       accept: "application/json",
-      "user-agent": this.#options.userAgent ?? "lotse-hetzner-sdk",
+      "user-agent": this.#options.userAgent ?? "joerndyherrn-hetzner-sdk",
       authorization: this.#authorization(op.api),
     };
     let body: string | undefined;

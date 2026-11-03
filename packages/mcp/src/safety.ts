@@ -51,7 +51,7 @@ export class Confirmations {
 }
 
 const SECRET_KEY = /^(root_)?password$|secret|^token$|private_key/i;
-export const REDACTED = "[redacted: set LOTSE_REVEAL_SECRETS=true to include secrets]";
+export const REDACTED = "[redacted: set HETZNER_MCP_REVEAL_SECRETS=true to include secrets]";
 
 /** Replaces secret values (passwords, tokens) in API responses. */
 export function redact<T>(value: T, reveal = false): T {
@@ -86,6 +86,6 @@ export async function writeAudit(file: string | false, entry: AuditEntry): Promi
     await mkdir(dirname(file), { recursive: true });
     await appendFile(file, `${JSON.stringify(entry)}\n`, { mode: 0o600 });
   } catch (error) {
-    console.error(`lotse: could not write audit log ${file}: ${error}`);
+    console.error(`hetzner-mcp: could not write audit log ${file}: ${error}`);
   }
 }

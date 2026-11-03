@@ -43,8 +43,8 @@ jobs:
           } >> pr-body.md
           cat > ".changeset/hetzner-api-$(date +%Y%m%d).md" <<'EOF'
           ---
-          "@lotse/hetzner-sdk": patch
-          "@lotse/mcp": patch
+          "@joerndyherrn/hetzner-sdk": patch
+          "@joerndyherrn/hetzner-mcp": patch
           ---
 
           Update to the latest Hetzner API specs.

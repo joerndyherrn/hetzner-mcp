@@ -1,4 +1,4 @@
-import type { CallResult } from "@lotse/hetzner-sdk";
+import type { CallResult } from "@joerndyherrn/hetzner-sdk";
 import { type Context, UserError } from "../context.js";
 import { table } from "../format.js";
 import { num, profileParam, str, type ToolDef, tool } from "./common.js";
@@ -150,7 +150,7 @@ export function auctionTools(ctx: Context): ToolDef[] {
       };
     }
     const response = await doFetch(PUBLIC_FEED, {
-      headers: { "user-agent": "lotse-mcp" },
+      headers: { "user-agent": "hetzner-mcp" },
       signal: signal
         ? AbortSignal.any([signal, AbortSignal.timeout(20_000)])
         : AbortSignal.timeout(20_000),
@@ -239,7 +239,7 @@ export function auctionTools(ctx: Context): ToolDef[] {
               ],
               rows,
             ) +
-            "\n\nOrder in the Robot interface or on hetzner.com/sb; ordering through Lotse is intentionally not supported.",
+            "\n\nOrder in the Robot interface or on hetzner.com/sb; ordering through this server is intentionally not supported.",
           data: { source, total: offers.length, matches: shown },
         };
       },

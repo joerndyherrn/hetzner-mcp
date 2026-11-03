@@ -11,9 +11,9 @@ import { root } from "./lib.ts";
 const cli = resolve(root, "packages/mcp/dist/cli.js");
 const env = {
   ...process.env,
-  LOTSE_HCLOUD_CONTEXTS: "false",
+  HETZNER_MCP_HCLOUD_CONTEXTS: "false",
   HCLOUD_TOKEN: "",
-  LOTSE_AUDIT_LOG: "off",
+  HETZNER_MCP_AUDIT_LOG: "off",
 };
 
 async function check(label: string, client: Client): Promise<void> {

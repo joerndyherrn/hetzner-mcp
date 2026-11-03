@@ -7,9 +7,9 @@ import { startHttp } from "./http.js";
 import { createServerFactory } from "./server.js";
 import { VERSION } from "./version.js";
 
-const HELP = `lotse-mcp ${VERSION}: MCP server for Hetzner Cloud, Storage Boxes and Robot (unofficial)
+const HELP = `hetzner-mcp ${VERSION}: MCP server for Hetzner Cloud, Storage Boxes and Robot (unofficial)
 
-Usage: lotse-mcp [options]
+Usage: hetzner-mcp [options]
 
   --mode <mode>        read-only (default), read-write or full
   --toolsets <list>    also expose one tool per operation: servers,networking,storage,dns,robot,account|all
@@ -21,7 +21,7 @@ Usage: lotse-mcp [options]
   -h, --help           print this help
 
 Credentials: HCLOUD_TOKEN, HETZNER_API_TOKEN, HETZNER_ROBOT_USER/HETZNER_ROBOT_PASSWORD,
-hcloud CLI contexts or ~/.config/lotse/config.json. See https://github.com/joerndyherrn/lotse`;
+hcloud CLI contexts or ~/.config/hetzner-mcp/config.json. See https://github.com/joerndyherrn/hetzner-mcp`;
 
 function main(): void {
   const { values } = parseArgs({
@@ -41,22 +41,26 @@ function main(): void {
     return;
   }
 
-  const env = values.toolsets ? { ...process.env, LOTSE_TOOLSETS: values.toolsets } : process.env;
+  const env = values.toolsets
+    ? { ...process.env, HETZNER_MCP_TOOLSETS: values.toolsets }
+    : process.env;
   const settings = loadSettings(env, { mode: values.mode ? parseMode(values.mode) : undefined });
   const ctx = new Context(settings);
   const profiles = [...settings.profiles.values()].map((p) => `${p.name} (${p.mode})`);
-  console.error(`lotse ${VERSION}: profiles ${profiles.join(", ") || "none (set HCLOUD_TOKEN)"}`);
+  console.error(
+    `hetzner-mcp ${VERSION}: profiles ${profiles.join(", ") || "none (set HCLOUD_TOKEN)"}`,
+  );
 
   const close = values.http
     ? startHttp(ctx, {
         port: Number(values.port ?? process.env.PORT ?? 3000),
         host: values.host ?? "127.0.0.1",
-        token: process.env.LOTSE_HTTP_TOKEN,
+        token: process.env.HETZNER_MCP_HTTP_TOKEN,
         tenantHeader: values["tenant-header"] === true,
-        allowedHosts: (process.env.LOTSE_ALLOWED_HOSTS ?? "").split(",").filter(Boolean),
+        allowedHosts: (process.env.HETZNER_MCP_ALLOWED_HOSTS ?? "").split(",").filter(Boolean),
       }).close
     : serveStdio(createServerFactory(ctx), {
-        onerror: (error) => console.error("lotse:", error),
+        onerror: (error) => console.error("hetzner-mcp:", error),
       }).close;
 
   for (const signal of ["SIGINT", "SIGTERM"] as const) {
@@ -67,6 +71,6 @@ function main(): void {
 try {
   main();
 } catch (error) {
-  console.error(`lotse: ${error instanceof Error ? error.message : String(error)}`);
+  console.error(`hetzner-mcp: ${error instanceof Error ? error.message : String(error)}`);
   process.exit(1);
 }

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import type { RobotCredentials } from "@lotse/hetzner-sdk";
+import type { RobotCredentials } from "@joerndyherrn/hetzner-sdk";
 import { parse as parseToml } from "smol-toml";
 import { ALL_TOOLSETS } from "./curation.js";
 
@@ -14,7 +14,7 @@ export interface Profile {
   hetznerToken?: string;
   robot?: RobotCredentials;
   mode: Mode;
-  /** Only resources matching this label selector may be changed (e.g. `managed-by=lotse`). */
+  /** Only resources matching this label selector may be changed (e.g. `managed-by=hetzner-mcp`). */
   writeLabelSelector?: string;
   source: string;
 }
@@ -92,7 +92,7 @@ function hcloudContexts(env: Env): {
     );
     return { active: env.HCLOUD_CONTEXT ?? data.active_context, contexts };
   } catch (error) {
-    console.error(`lotse: ignoring unreadable hcloud config ${file}: ${error}`);
+    console.error(`hetzner-mcp: ignoring unreadable hcloud config ${file}: ${error}`);
     return { contexts: [] };
   }
 }
@@ -100,9 +100,11 @@ function hcloudContexts(env: Env): {
 /** Builds the effective settings from config file, environment and hcloud CLI contexts. */
 export function loadSettings(env: Env = process.env, overrides: { mode?: Mode } = {}): Settings {
   const configHome = env.XDG_CONFIG_HOME ?? join(homedir(), ".config");
-  const file = env.LOTSE_CONFIG ?? join(configHome, "lotse", "config.json");
+  const file = env.HETZNER_MCP_CONFIG ?? join(configHome, "hetzner-mcp", "config.json");
   const config: FileConfig = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
-  const defaultMode = parseMode(overrides.mode ?? env.LOTSE_MODE ?? config.mode ?? "read-only");
+  const defaultMode = parseMode(
+    overrides.mode ?? env.HETZNER_MCP_MODE ?? config.mode ?? "read-only",
+  );
   const profiles = new Map<string, Profile>();
   const add = (profile: Profile) => {
     if (!profiles.has(profile.name)) profiles.set(profile.name, profile);
@@ -140,25 +142,27 @@ export function loadSettings(env: Env = process.env, overrides: { mode?: Mode } 
   }
 
   const useHcloud =
-    (env.LOTSE_HCLOUD_CONTEXTS ?? String(config.useHcloudContexts ?? true)) !== "false";
+    (env.HETZNER_MCP_HCLOUD_CONTEXTS ?? String(config.useHcloudContexts ?? true)) !== "false";
   const hcloud = useHcloud ? hcloudContexts(env) : { contexts: [] };
   for (const { name, token } of hcloud.contexts) {
     add({ name, token, mode: defaultMode, source: "hcloud CLI context" });
   }
 
-  const auditSetting = env.LOTSE_AUDIT_LOG;
+  const auditSetting = env.HETZNER_MCP_AUDIT_LOG;
   const stateHome = env.XDG_STATE_HOME ?? join(homedir(), ".local", "state");
   return {
     profiles,
     defaultProfile:
-      env.LOTSE_PROFILE ??
+      env.HETZNER_MCP_PROFILE ??
       config.defaultProfile ??
       (profiles.has("default") ? "default" : (hcloud.active ?? profiles.keys().next().value)),
     defaultMode,
-    toolsets: parseToolsets(env.LOTSE_TOOLSETS ?? config.toolsets),
-    revealSecrets: env.LOTSE_REVEAL_SECRETS === "true",
+    toolsets: parseToolsets(env.HETZNER_MCP_TOOLSETS ?? config.toolsets),
+    revealSecrets: env.HETZNER_MCP_REVEAL_SECRETS === "true",
     auditLog:
-      auditSetting === "off" ? false : (auditSetting ?? join(stateHome, "lotse", "audit.jsonl")),
-    confirmSecret: env.LOTSE_CONFIRM_SECRET,
+      auditSetting === "off"
+        ? false
+        : (auditSetting ?? join(stateHome, "hetzner-mcp", "audit.jsonl")),
+    confirmSecret: env.HETZNER_MCP_CONFIRM_SECRET,
   };
 }

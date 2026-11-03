@@ -1,4 +1,4 @@
-import type { HetznerClient } from "@lotse/hetzner-sdk";
+import type { HetznerClient } from "@joerndyherrn/hetzner-sdk";
 import type { Context } from "../context.js";
 import { table } from "../format.js";
 import { SENSITIVE_PORTS } from "../knowledge.js";

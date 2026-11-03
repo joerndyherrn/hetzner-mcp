@@ -32,3 +32,7 @@ The daily `spec-sync` workflow does this automatically and opens a pull request.
 - Add a changeset (`pnpm changeset`) for user-facing changes.
 - Run `pnpm lint`, `pnpm typecheck` and `pnpm test`.
 - Sign off your commits (`git commit -s`) to certify the [Developer Certificate of Origin](https://developercertificate.org/).
+
+## Releases
+
+Releases run through Changesets and `.github/workflows/release.yml`: merging the version PR publishes both packages to npm (trusted publishing with provenance), the Docker image to GHCR and the entry in the MCP Registry. The workflow only runs once the repository variable `NPM_PUBLISH` is set to `true`, after trusted publishing for the `@joerndyherrn` scope is configured on npmjs.com.

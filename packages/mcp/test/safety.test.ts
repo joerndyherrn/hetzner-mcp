@@ -1,4 +1,4 @@
-import { getCatalog, getOperation } from "@lotse/hetzner-sdk";
+import { getCatalog, getOperation } from "@joerndyherrn/hetzner-sdk";
 import { describe, expect, it } from "vitest";
 import { classify, curatedIds, riskFor, toolsetOf } from "../src/curation.js";
 import { pickFields } from "../src/format.js";

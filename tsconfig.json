@@ -4,7 +4,7 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "paths": {
-      "@lotse/hetzner-sdk": ["./packages/hetzner-sdk/src/index.ts"]
+      "@joerndyherrn/hetzner-sdk": ["./packages/hetzner-sdk/src/index.ts"]
     }
   },
   "include": ["scripts", "packages/*/test", "vitest.config.ts"]

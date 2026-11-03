@@ -83,9 +83,9 @@ async function connect(
   const settings = loadSettings(
     {
       HCLOUD_TOKEN: "test",
-      LOTSE_HCLOUD_CONTEXTS: "false",
-      LOTSE_AUDIT_LOG: "off",
-      LOTSE_CONFIG: "/nonexistent",
+      HETZNER_MCP_HCLOUD_CONTEXTS: "false",
+      HETZNER_MCP_AUDIT_LOG: "off",
+      HETZNER_MCP_CONFIG: "/nonexistent",
       ...extraEnv,
     },
     { mode },
@@ -124,7 +124,7 @@ describe("MCP server", () => {
   });
 
   it("adds the write tool and per-operation toolsets when allowed", async () => {
-    const { client } = await connect("full", { LOTSE_TOOLSETS: "all" });
+    const { client } = await connect("full", { HETZNER_MCP_TOOLSETS: "all" });
     const { tools } = await client.listTools();
     const byName = new Map(tools.map((t) => [t.name, t]));
     expect(byName.get("hetzner_api_write")?.annotations?.destructiveHint).toBe(true);
@@ -200,7 +200,7 @@ describe("MCP server", () => {
       "cost-review",
       "safe-server-setup",
     ]);
-    const resource = await client.readResource({ uri: "lotse://cloud-init/hardened" });
+    const resource = await client.readResource({ uri: "hetzner-mcp://cloud-init/hardened" });
     const content = resource.contents[0];
     expect(content && "text" in content ? content.text : "").toMatch(/^#cloud-config/);
   });

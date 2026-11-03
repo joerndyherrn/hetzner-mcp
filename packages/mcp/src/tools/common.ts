@@ -1,4 +1,4 @@
-import { HetznerApiError, HetznerClientError, type JsonSchema } from "@lotse/hetzner-sdk";
+import { HetznerApiError, HetznerClientError, type JsonSchema } from "@joerndyherrn/hetzner-sdk";
 import { UserError } from "../context.js";
 import { toText } from "../format.js";
 
@@ -127,7 +127,7 @@ export async function execute(def: ToolDef, args: Args, signal?: AbortSignal): P
     return { content: [{ type: "text", text: toText(output) }] };
   } catch (error) {
     if (!(error instanceof UserError || error instanceof HetznerApiError)) {
-      console.error(`lotse: ${def.name} failed:`, error);
+      console.error(`hetzner-mcp: ${def.name} failed:`, error);
     }
     return { content: [{ type: "text", text: describeError(error) }], isError: true };
   }

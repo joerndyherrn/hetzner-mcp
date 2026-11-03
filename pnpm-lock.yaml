@@ -34,7 +34,7 @@ importers:
 
   packages/mcp:
     dependencies:
-      '@lotse/hetzner-sdk':
+      '@joerndyherrn/hetzner-sdk':
         specifier: workspace:*
         version: link:../hetzner-sdk
       '@modelcontextprotocol/node':

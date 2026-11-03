@@ -1,4 +1,4 @@
-import { getCatalog } from "@lotse/hetzner-sdk";
+import { getCatalog } from "@joerndyherrn/hetzner-sdk";
 import type { Profile } from "../config.js";
 import type { Context } from "../context.js";
 import { type Cell, table } from "../format.js";
@@ -179,11 +179,11 @@ export function inventoryTools(ctx: Context): ToolDef[] {
                 p.source,
               ]),
             )
-          : "No profiles configured. Set HCLOUD_TOKEN or create ~/.config/lotse/config.json.";
+          : "No profiles configured. Set HCLOUD_TOKEN or create ~/.config/hetzner-mcp/config.json.";
         const catalog = Object.entries(specs)
           .map(([api, s]) => `${api}: ${s?.title} (${s?.sha256.slice(0, 12)})`)
           .join("; ");
-        return `${text}\n\nlotse ${VERSION}, ${operations.length} operations. Specs: ${catalog}`;
+        return `${text}\n\nhetzner-mcp ${VERSION}, ${operations.length} operations. Specs: ${catalog}`;
       },
     }),
     tool({

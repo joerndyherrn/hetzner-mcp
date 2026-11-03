@@ -1,4 +1,4 @@
-import { type CallResult, getOperation, type HetznerClient } from "@lotse/hetzner-sdk";
+import { type CallResult, getOperation, type HetznerClient } from "@joerndyherrn/hetzner-sdk";
 import type { Profile } from "../config.js";
 
 export type Server = NonNullable<CallResult<"get_server">["server"]>;

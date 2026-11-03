@@ -49,10 +49,10 @@ export function createServerFactory(ctx: Context): () => McpServer {
       {
         name: NAME,
         version: VERSION,
-        title: "Lotse for Hetzner",
+        title: "Hetzner MCP (Community)",
         description:
           "Safe, cost-aware access to Hetzner Cloud, Storage Boxes and Robot (unofficial).",
-        websiteUrl: "https://github.com/joerndyherrn/lotse",
+        websiteUrl: "https://github.com/joerndyherrn/hetzner-mcp",
       },
       { instructions: INSTRUCTIONS },
     );

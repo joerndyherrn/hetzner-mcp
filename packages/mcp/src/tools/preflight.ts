@@ -1,4 +1,4 @@
-import { type CatalogOperation, getCatalog, type HetznerClient } from "@lotse/hetzner-sdk";
+import { type CatalogOperation, getCatalog, type HetznerClient } from "@joerndyherrn/hetzner-sdk";
 import { modeAllows, type Profile } from "../config.js";
 import { classify, type Risk, riskFor } from "../curation.js";
 import { mayHaveLegacyPrice, PRICE_CHANGES } from "../knowledge.js";
@@ -297,7 +297,7 @@ export async function preflight(
   if (!modeAllows(profile.mode, risk)) {
     const needed = risk === "destructive" ? '"full"' : '"read-write" or "full"';
     plan.blockers.push(
-      `Profile "${profile.name}" runs in mode "${profile.mode}"; ${op.id} is ${risk} and needs mode ${needed} (LOTSE_MODE or the profile's "mode" in the config file).`,
+      `Profile "${profile.name}" runs in mode "${profile.mode}"; ${op.id} is ${risk} and needs mode ${needed} (HETZNER_MCP_MODE or the profile's "mode" in the config file).`,
     );
   }
   if (!reviewed) {

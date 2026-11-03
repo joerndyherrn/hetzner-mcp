@@ -1,7 +1,7 @@
 import { CLOUD_INIT_HARDENED, PRICE_CHANGES, SENSITIVE_PORTS } from "./knowledge.js";
 
 /** Sent to the client as server instructions. */
-export const INSTRUCTIONS = `Lotse gives safe access to Hetzner Cloud, Storage Boxes and Robot (dedicated servers).
+export const INSTRUCTIONS = `This server gives safe access to Hetzner Cloud, Storage Boxes and Robot (dedicated servers).
 - Start with hetzner_profiles and hetzner_inventory. Use hetzner_costs, hetzner_audit, hetzner_server_types and hetzner_auction_search for typical questions.
 - For anything else: hetzner_api_search → hetzner_api_describe → hetzner_api_read.
 - State changes go through hetzner_api_write (or the per-operation tools). The first call only returns a plan with costs, consequences and blockers. Show the plan to the user and confirm only after explicit approval. Never invent or reuse a confirmation for different arguments.
@@ -54,7 +54,7 @@ export const PROMPTS: PromptDef[] = [
       `I need a Hetzner Cloud server for: ${args.purpose ?? "(not specified)"}` +
       (args.location ? ` in ${args.location}` : "") +
       ". Pick a fitting, currently orderable server type with hetzner_server_types, use an existing SSH key " +
-      "(list_ssh_keys) instead of a root password, base user_data on the resource lotse://cloud-init/hardened, " +
+      "(list_ssh_keys) instead of a root password, base user_data on the resource hetzner-mcp://cloud-init/hardened, " +
       "create a firewall that only opens the needed ports, and enable delete protection afterwards. " +
       "Show every plan from hetzner_api_write with its costs and wait for my approval before confirming.",
   },
@@ -71,7 +71,7 @@ export interface ResourceDef {
 
 export const RESOURCES: ResourceDef[] = [
   {
-    uri: "lotse://cloud-init/hardened",
+    uri: "hetzner-mcp://cloud-init/hardened",
     name: "cloud-init-hardened",
     title: "Hardened cloud-init baseline",
     description:
@@ -80,7 +80,7 @@ export const RESOURCES: ResourceDef[] = [
     text: CLOUD_INIT_HARDENED,
   },
   {
-    uri: "lotse://knowledge/pricing-2026",
+    uri: "hetzner-mcp://knowledge/pricing-2026",
     name: "pricing-2026",
     title: "Hetzner price changes 2026",
     description: "What changed and why resizing or replacing older servers can cost more.",
@@ -95,7 +95,7 @@ export const RESOURCES: ResourceDef[] = [
     ].join("\n"),
   },
   {
-    uri: "lotse://knowledge/sensitive-ports",
+    uri: "hetzner-mcp://knowledge/sensitive-ports",
     name: "sensitive-ports",
     title: "Ports that should not be open to the internet",
     description: "Services the audit flags when a firewall rule allows 0.0.0.0/0 or ::/0.",

@@ -1,12 +1,12 @@
 {
-  "name": "@lotse/mcp",
+  "name": "@joerndyherrn/hetzner-mcp",
   "version": "1.0.0",
-  "mcpName": "io.github.joerndyherrn/lotse",
+  "mcpName": "io.github.joerndyherrn/hetzner-mcp",
   "description": "Safe, cost-aware MCP server for Hetzner Cloud, Storage Boxes and Robot: read-only by default, preflight checks with live prices and availability, audits and cost reports. Unofficial, not affiliated with Hetzner Online GmbH.",
   "license": "Apache-2.0",
   "type": "module",
   "bin": {
-    "lotse-mcp": "dist/cli.js"
+    "hetzner-mcp": "dist/cli.js"
   },
   "exports": {
     ".": {
@@ -28,7 +28,7 @@
     "prepack": "node -e \"require('node:fs').copyFileSync('../../README.md','README.md')\""
   },
   "dependencies": {
-    "@lotse/hetzner-sdk": "workspace:*",
+    "@joerndyherrn/hetzner-sdk": "workspace:*",
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.4.0",
     "smol-toml": "1.9.1"
@@ -44,7 +44,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joerndyherrn/lotse.git",
+    "url": "git+https://github.com/joerndyherrn/hetzner-mcp.git",
     "directory": "packages/mcp"
   }
 }

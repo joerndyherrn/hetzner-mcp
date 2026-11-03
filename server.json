@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.joerndyherrn/lotse",
-  "title": "Lotse for Hetzner",
+  "name": "io.github.joerndyherrn/hetzner-mcp",
+  "title": "Hetzner MCP (Community)",
   "description": "Safe, cost-aware MCP server for Hetzner Cloud, Storage Boxes and Robot. Read-only by default, plans with prices and orderability before every change, audits and cost reports. Unofficial.",
   "version": "1.0.0",
-  "websiteUrl": "https://github.com/joerndyherrn/lotse",
+  "websiteUrl": "https://github.com/joerndyherrn/hetzner-mcp",
   "repository": {
-    "url": "https://github.com/joerndyherrn/lotse",
+    "url": "https://github.com/joerndyherrn/hetzner-mcp",
     "source": "github"
   },
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "@lotse/mcp",
+      "identifier": "@joerndyherrn/hetzner-mcp",
       "version": "1.0.0",
       "transport": { "type": "stdio" },
       "environmentVariables": [
@@ -35,7 +35,7 @@
           "isSecret": true
         },
         {
-          "name": "LOTSE_MODE",
+          "name": "HETZNER_MCP_MODE",
           "description": "read-only (default), read-write or full",
           "isRequired": false,
           "isSecret": false
@@ -44,7 +44,7 @@
     },
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/joerndyherrn/lotse:1.0.0",
+      "identifier": "ghcr.io/joerndyherrn/hetzner-mcp:1.0.0",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {
@@ -54,7 +54,7 @@
           "isSecret": true
         },
         {
-          "name": "LOTSE_MODE",
+          "name": "HETZNER_MCP_MODE",
           "description": "read-only (default), read-write or full",
           "isRequired": false,
           "isSecret": false

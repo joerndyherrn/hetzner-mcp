@@ -39,7 +39,7 @@ const manifest: Manifest = existsSync(manifestFile) ? readJson(manifestFile) : {
 const changed: string[] = [];
 
 for (const [name, url] of Object.entries(upstreamSpecs)) {
-  const response = await fetch(url, { headers: { "user-agent": "lotse-spec-sync" } });
+  const response = await fetch(url, { headers: { "user-agent": "hetzner-mcp-spec-sync" } });
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   const text = `${JSON.stringify(stripNoise(await response.json()), null, 2)}\n`;
   const hash = sha256(text);

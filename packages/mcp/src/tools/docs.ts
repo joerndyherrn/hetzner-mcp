@@ -73,7 +73,7 @@ export function docsTools(ctx: Context): ToolDef[] {
   const doFetch = ctx.fetch ?? globalThis.fetch;
   const load = async (url: string) => {
     const response = await doFetch(url, {
-      headers: { "user-agent": "lotse-mcp" },
+      headers: { "user-agent": "hetzner-mcp" },
       signal: AbortSignal.timeout(20_000),
     });
     if (!response.ok) throw new UserError(`${url}: HTTP ${response.status}`);

@@ -1,4 +1,4 @@
-import type { CatalogOperation } from "@lotse/hetzner-sdk";
+import type { CatalogOperation } from "@joerndyherrn/hetzner-sdk";
 
 /**
  * Human review layer on top of the generated catalog. Everything here is keyed by operationId,
@@ -99,7 +99,7 @@ const TOOLSETS: [string, RegExp][] = [
   ["servers", /^(Server|Placement Group|ISO|Image)/],
 ];
 
-/** Groups operations for the optional per-operation toolsets (LOTSE_TOOLSETS). */
+/** Groups operations for the optional per-operation toolsets (HETZNER_MCP_TOOLSETS). */
 export function toolsetOf(op: CatalogOperation): string {
   const subject = op.api === "robot" ? op.id : op.tag;
   return TOOLSETS.find(([, pattern]) => pattern.test(subject))?.[0] ?? "account";

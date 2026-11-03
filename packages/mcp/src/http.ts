@@ -14,7 +14,7 @@ import { createServerFactory } from "./server.js";
 export interface HttpOptions {
   port: number;
   host: string;
-  /** Bearer token clients must send (LOTSE_HTTP_TOKEN). */
+  /** Bearer token clients must send (HETZNER_MCP_HTTP_TOKEN). */
   token?: string;
   /** Multi-tenant mode: every request brings its own Hetzner token in X-Hetzner-Token. */
   tenantHeader: boolean;
@@ -90,16 +90,16 @@ export function startHttp(ctx: Context, options: HttpOptions) {
   const loopback = LOOPBACK.includes(options.host) || options.host === "::1";
   if (!loopback && !options.token && !options.tenantHeader) {
     throw new Error(
-      "Refusing to listen on a non-loopback address without authentication. Set LOTSE_HTTP_TOKEN or use --tenant-header.",
+      "Refusing to listen on a non-loopback address without authentication. Set HETZNER_MCP_HTTP_TOKEN or use --tenant-header.",
     );
   }
   const shared = options.tenantHeader ? undefined : createServerFactory(ctx);
   const forTenant = tenantFactories(ctx);
   const handler = createMcpHandler(
     ({ authInfo }) => (shared ? shared() : forTenant(authInfo?.token ?? "")()),
-    { legacy: "stateless", onerror: (error) => console.error(`lotse: ${error.message}`) },
+    { legacy: "stateless", onerror: (error) => console.error(`hetzner-mcp: ${error.message}`) },
   );
-  const mcp = toNodeHandler(handler, { onerror: (error) => console.error("lotse:", error) });
+  const mcp = toNodeHandler(handler, { onerror: (error) => console.error("hetzner-mcp:", error) });
   const allowed = options.allowedHosts.length ? options.allowedHosts : loopback ? LOOPBACK : [];
   const validateHost = allowed.length ? hostHeaderValidation(allowed) : undefined;
   const validateOrigin = allowed.length ? originValidation(allowed) : undefined;
@@ -129,7 +129,7 @@ export function startHttp(ctx: Context, options: HttpOptions) {
 
   server.listen(options.port, options.host, () => {
     console.error(
-      `lotse: listening on http://${options.host}:${options.port}/mcp` +
+      `hetzner-mcp: listening on http://${options.host}:${options.port}/mcp` +
         (options.tenantHeader ? " (tenant mode, read-only)" : ""),
     );
   });

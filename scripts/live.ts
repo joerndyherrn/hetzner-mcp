@@ -1,19 +1,28 @@
 /**
- * Read-only live check against the real Hetzner APIs with the profiles configured on this machine
- * (HCLOUD_TOKEN, hcloud CLI contexts, ~/.config/lotse/config.json). Prints summaries only.
- * Usage: pnpm build && pnpm live
+ * Live check against the real Hetzner APIs with the profiles configured on this machine
+ * (HCLOUD_TOKEN, hcloud CLI contexts, ~/.config/hetzner-mcp/config.json). Prints summaries only.
+ * Usage: pnpm build && pnpm live            read-only checks
+ *        pnpm live --write                  additionally creates and deletes a free placement group
  */
-import { resolve } from "node:path";
+import { readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { root } from "./lib.ts";
 
+const write = process.argv.includes("--write");
+const auditLog = join(tmpdir(), `hetzner-mcp-live-audit-${process.pid}.jsonl`);
 const client = new Client({ name: "live", version: "1" }, { versionNegotiation: { mode: "auto" } });
 await client.connect(
   new StdioClientTransport({
     command: process.execPath,
     args: [resolve(root, "packages/mcp/dist/cli.js")],
-    env: { ...process.env, LOTSE_MODE: "read-only", LOTSE_AUDIT_LOG: "off" },
+    env: {
+      ...process.env,
+      HETZNER_MCP_MODE: write ? "full" : "read-only",
+      HETZNER_MCP_AUDIT_LOG: write ? auditLog : "off",
+    },
     stderr: "ignore",
   }),
 );
@@ -45,7 +54,7 @@ const line = (text: string, pattern: RegExp) => text.split("\n").find((l) => pat
 await step(
   "hetzner_profiles",
   {},
-  (text) => `${text.split("\n").length - 4} profile(s); ${line(text, /^lotse /)}`,
+  (text) => `${text.split("\n").length - 4} profile(s); ${line(text, /^hetzner-mcp /)}`,
 );
 await step("hetzner_inventory", { all_profiles: true }, (text, data) => {
   const notes = text.split("\n").filter((l) => l.startsWith("Note:"));
@@ -66,7 +75,7 @@ await step(
   {
     operation: "create_server",
     params: {
-      name: "lotse-live-check",
+      name: "hetzner-mcp-live-check",
       server_type: "cx23",
       image: "ubuntu-24.04",
       location: "fsn1",
@@ -92,6 +101,72 @@ await step(
 await step("hetzner_auction_search", { limit: 1 }, firstLine);
 await step("hetzner_docs_search", { query: "backups", limit: 1 }, firstLine);
 
+const textOf = (result: Awaited<ReturnType<typeof client.callTool>>) => {
+  const first = result.content[0];
+  return first?.type === "text" ? first.text : "";
+};
+
+/** Runs a write through plan → confirmation token → execution, like a model would. */
+async function confirmedWrite(operation: string, params: Data): Promise<Data> {
+  const plan = await client.callTool({
+    name: "hetzner_api_write",
+    arguments: { operation, params },
+  });
+  const confirmation = (plan.structuredContent as { confirmation?: string } | undefined)
+    ?.confirmation;
+  if (plan.isError || !confirmation) throw new Error(`${operation} plan: ${textOf(plan)}`);
+  const done = await client.callTool({
+    name: "hetzner_api_write",
+    arguments: { operation, params, confirmation },
+  });
+  if (done.isError) throw new Error(`${operation}: ${textOf(done)}`);
+  return done.structuredContent as Data;
+}
+
+if (write) {
+  let id: number | undefined;
+  try {
+    const created = await confirmedWrite("create_placement_group", {
+      name: `hetzner-mcp-live-test-${Date.now()}`,
+      type: "spread",
+      labels: { purpose: "hetzner-mcp-live-test" },
+    });
+    id = (created.result as { placement_group: { id: number } }).placement_group.id;
+    console.log(`✓ create_placement_group via plan + confirmation: id ${id}`);
+    const read = await client.callTool({
+      name: "hetzner_api_read",
+      arguments: { operation: "get_placement_group", params: { id } },
+    });
+    if (read.isError) throw new Error(`get_placement_group: ${textOf(read)}`);
+    console.log("✓ get_placement_group: found");
+    await confirmedWrite("delete_placement_group", { id });
+    const deletedId = id;
+    id = undefined;
+    const gone = await client.callTool({
+      name: "hetzner_api_read",
+      arguments: { operation: "get_placement_group", params: { id: deletedId } },
+    });
+    if (!gone.isError || !/404/.test(textOf(gone))) throw new Error("placement group still exists");
+    console.log("✓ delete_placement_group via plan + confirmation: gone (404)");
+    const entries = readFileSync(auditLog, "utf8")
+      .trim()
+      .split("\n")
+      .map((l) => JSON.parse(l));
+    const ok = entries.length === 2 && entries.every((e) => e.outcome === "success");
+    if (!ok) throw new Error(`unexpected audit log: ${JSON.stringify(entries)}`);
+    console.log(`✓ audit log: ${entries.map((e) => `${e.operation}=${e.outcome}`).join(", ")}`);
+  } catch (error) {
+    failures++;
+    console.log(`✗ write check: ${(error as Error).message}`);
+    if (id !== undefined) {
+      console.log(`! Clean up manually: hcloud placement-group delete ${id}`);
+    }
+  } finally {
+    rmSync(auditLog, { force: true });
+  }
+}
+
 await client.close();
-console.log(failures ? `\n${failures} check(s) failed.` : "\nAll live checks passed (read-only).");
+const scope = write ? "read and write" : "read-only";
+console.log(failures ? `\n${failures} check(s) failed.` : `\nAll live checks passed (${scope}).`);
 process.exit(failures ? 1 : 0);

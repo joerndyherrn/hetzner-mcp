@@ -1,4 +1,4 @@
-import { type Api, HetznerClient } from "@lotse/hetzner-sdk";
+import { type Api, HetznerClient } from "@joerndyherrn/hetzner-sdk";
 import { type Mode, modeAllows, type Profile, type Settings } from "./config.js";
 import { Confirmations } from "./safety.js";
 import { VERSION } from "./version.js";
@@ -39,7 +39,7 @@ export class Context {
       known.length
         ? `Unknown profile "${key}". Configured profiles: ${known.join(", ")}`
         : "No Hetzner credentials configured. Set HCLOUD_TOKEN (Cloud project API token), " +
-            "HETZNER_ROBOT_USER/HETZNER_ROBOT_PASSWORD (Robot), or create ~/.config/lotse/config.json.",
+            "HETZNER_ROBOT_USER/HETZNER_ROBOT_PASSWORD (Robot), or create ~/.config/hetzner-mcp/config.json.",
     );
   }
 
@@ -51,7 +51,7 @@ export class Context {
         hetznerToken: profile.hetznerToken,
         robot: profile.robot,
         fetch: this.fetch,
-        userAgent: `lotse-mcp/${VERSION}`,
+        userAgent: `hetzner-mcp/${VERSION}`,
       });
       this.#clients.set(profile.name, client);
     }

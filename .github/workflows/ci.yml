@@ -38,4 +38,4 @@ jobs:
         with:
           context: .
           push: false
-          tags: lotse:ci
+          tags: hetzner-mcp:ci

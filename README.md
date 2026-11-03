@@ -1,8 +1,8 @@
-# Lotse for Hetzner
+# Hetzner MCP (Community)
 
 **A safe, cost-aware MCP server for Hetzner Cloud, Storage Boxes and Robot (dedicated servers).**
 
-Lotse (German for _harbour pilot_) lets AI assistants such as Claude, Cursor or VS Code Copilot work with your Hetzner infrastructure without handing them a loaded gun:
+This MCP server lets AI assistants such as Claude, Cursor or VS Code Copilot work with your Hetzner infrastructure without handing them a loaded gun:
 
 - **Read-only by default.** Writing and deleting must be enabled explicitly, per profile.
 - **Plan before change.** Every state-changing call first returns a plan with the monthly cost, whether the server type is orderable at that location right now, protection flags, documented consequences and blockers. Only a second call with a confirmation token bound to the exact arguments executes it.
@@ -20,7 +20,7 @@ Create an API token in the [Hetzner Console](https://console.hetzner.com/) (proj
 **Claude Code**
 
 ```sh
-claude mcp add hetzner --env HCLOUD_TOKEN=your-token -- npx -y @lotse/mcp
+claude mcp add hetzner --env HCLOUD_TOKEN=your-token -- npx -y @joerndyherrn/hetzner-mcp
 ```
 
 **Claude Desktop, Cursor, Windsurf** (`claude_desktop_config.json`, `.cursor/mcp.json`, …)
@@ -30,7 +30,7 @@ claude mcp add hetzner --env HCLOUD_TOKEN=your-token -- npx -y @lotse/mcp
   "mcpServers": {
     "hetzner": {
       "command": "npx",
-      "args": ["-y", "@lotse/mcp"],
+      "args": ["-y", "@joerndyherrn/hetzner-mcp"],
       "env": { "HCLOUD_TOKEN": "your-token" }
     }
   }
@@ -44,7 +44,7 @@ claude mcp add hetzner --env HCLOUD_TOKEN=your-token -- npx -y @lotse/mcp
   "servers": {
     "hetzner": {
       "command": "npx",
-      "args": ["-y", "@lotse/mcp"],
+      "args": ["-y", "@joerndyherrn/hetzner-mcp"],
       "env": { "HCLOUD_TOKEN": "${input:hcloud-token}" }
     }
   },
@@ -62,10 +62,10 @@ claude mcp add hetzner --env HCLOUD_TOKEN=your-token -- npx -y @lotse/mcp
 **Docker**
 
 ```sh
-docker run -i --rm -e HCLOUD_TOKEN ghcr.io/joerndyherrn/lotse
+docker run -i --rm -e HCLOUD_TOKEN ghcr.io/joerndyherrn/hetzner-mcp
 ```
 
-Already using the [`hcloud` CLI](https://github.com/hetznercloud/cli)? Lotse picks up its contexts as profiles automatically, so no token needs to be configured at all.
+Already using the [`hcloud` CLI](https://github.com/hetznercloud/cli)? the server picks up its contexts as profiles automatically, so no token needs to be configured at all.
 
 ## Tools
 
@@ -85,7 +85,7 @@ Already using the [`hcloud` CLI](https://github.com/hetznercloud/cli)? Lotse pic
 
 Prompts: `security-audit`, `cost-review`, `safe-server-setup`. Resources: hardened cloud-init baseline, 2026 price changes, sensitive ports.
 
-Prefer one tool per API operation? Set `LOTSE_TOOLSETS` to a comma-separated list of `servers`, `networking`, `storage`, `dns`, `robot`, `account` (or `all`). Write tools of a toolset are only registered if a profile's mode allows them.
+Prefer one tool per API operation? Set `HETZNER_MCP_TOOLSETS` to a comma-separated list of `servers`, `networking`, `storage`, `dns`, `robot`, `account` (or `all`). Write tools of a toolset are only registered if a profile's mode allows them.
 
 ## Modes and safety
 
@@ -95,7 +95,7 @@ Prefer one tool per API operation? Set `LOTSE_TOOLSETS` to a comma-separated lis
 | `read-write`          | creating and changing, powering on, attaching                                            |
 | `full`                | additionally deleting, rebuilding, resetting, power-off, detaching, disabling protection |
 
-Set the mode with `LOTSE_MODE` or `--mode`, or per profile in the config file. A profile can also restrict writes to labelled resources with `writeLabelSelector` (e.g. `managed-by=lotse`); resources created through Lotse get these labels automatically.
+Set the mode with `HETZNER_MCP_MODE` or `--mode`, or per profile in the config file. A profile can also restrict writes to labelled resources with `writeLabelSelector` (e.g. `managed-by=hetzner-mcp`); resources created through the server get these labels automatically.
 
 See [SECURITY.md](SECURITY.md) for the full model (confirmation tokens, redaction of passwords, audit log).
 
@@ -106,14 +106,14 @@ See [SECURITY.md](SECURITY.md) for the full model (confirmation tokens, redactio
 | `HCLOUD_TOKEN`                                 | Cloud project token, creates the profile `default`                            |
 | `HETZNER_API_TOKEN`                            | Token for `api.hetzner.com` (Storage Boxes) if it differs from `HCLOUD_TOKEN` |
 | `HETZNER_ROBOT_USER`, `HETZNER_ROBOT_PASSWORD` | Robot webservice user for dedicated servers and the server auction            |
-| `LOTSE_MODE`                                   | `read-only` (default), `read-write` or `full`                                 |
-| `LOTSE_PROFILE`                                | Default profile                                                               |
-| `LOTSE_TOOLSETS`                               | Optional per-operation tools, see above                                       |
-| `LOTSE_CONFIG`                                 | Config file path (default `~/.config/lotse/config.json`)                      |
-| `LOTSE_HCLOUD_CONTEXTS`                        | `false` to ignore `hcloud` CLI contexts                                       |
-| `LOTSE_AUDIT_LOG`                              | Audit log path, or `off` (default `~/.local/state/lotse/audit.jsonl`)         |
-| `LOTSE_REVEAL_SECRETS`                         | `true` to include passwords returned by the API                               |
-| `LOTSE_HTTP_TOKEN`                             | Bearer token required by the HTTP transport                                   |
+| `HETZNER_MCP_MODE`                             | `read-only` (default), `read-write` or `full`                                 |
+| `HETZNER_MCP_PROFILE`                          | Default profile                                                               |
+| `HETZNER_MCP_TOOLSETS`                         | Optional per-operation tools, see above                                       |
+| `HETZNER_MCP_CONFIG`                           | Config file path (default `~/.config/hetzner-mcp/config.json`)                |
+| `HETZNER_MCP_HCLOUD_CONTEXTS`                  | `false` to ignore `hcloud` CLI contexts                                       |
+| `HETZNER_MCP_AUDIT_LOG`                        | Audit log path, or `off` (default `~/.local/state/hetzner-mcp/audit.jsonl`)   |
+| `HETZNER_MCP_REVEAL_SECRETS`                   | `true` to include passwords returned by the API                               |
+| `HETZNER_MCP_HTTP_TOKEN`                       | Bearer token required by the HTTP transport                                   |
 
 Several projects or accounts:
 
@@ -125,7 +125,7 @@ Several projects or accounts:
     "lab": {
       "tokenEnv": "HCLOUD_TOKEN_LAB",
       "mode": "full",
-      "writeLabelSelector": "managed-by=lotse"
+      "writeLabelSelector": "managed-by=hetzner-mcp"
     },
     "dedicated": { "robotUser": "#ws+abc", "robotPasswordEnv": "ROBOT_PASSWORD" }
   }
@@ -135,7 +135,7 @@ Several projects or accounts:
 ## HTTP transport (self-hosted)
 
 ```sh
-LOTSE_HTTP_TOKEN=change-me npx -y @lotse/mcp --http --port 8080
+HETZNER_MCP_HTTP_TOKEN=change-me npx -y @joerndyherrn/hetzner-mcp --http --port 8080
 ```
 
 Clients connect to `http://host:8080/mcp` with `Authorization: Bearer change-me`. With `--tenant-header`, each request may instead carry its own Hetzner token in `X-Hetzner-Token`; nothing is stored, and such tenants are always read-only. Put a TLS-terminating reverse proxy in front of it.
@@ -153,7 +153,7 @@ pnpm live        # read-only checks against the real APIs with your configured p
 node packages/mcp/dist/cli.js --help
 ```
 
-The packages: [`@lotse/hetzner-sdk`](packages/hetzner-sdk) (typed client for all Hetzner APIs, usable without MCP) and [`@lotse/mcp`](packages/mcp) (the server). See [CONTRIBUTING.md](CONTRIBUTING.md).
+The packages: [`@joerndyherrn/hetzner-sdk`](packages/hetzner-sdk) (typed client for all Hetzner APIs, usable without MCP) and [`@joerndyherrn/hetzner-mcp`](packages/mcp) (the server). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

@@ -4,7 +4,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: {
-      "@lotse/hetzner-sdk": fileURLToPath(
+      "@joerndyherrn/hetzner-sdk": fileURLToPath(
         new URL("./packages/hetzner-sdk/src/index.ts", import.meta.url),
       ),
     },

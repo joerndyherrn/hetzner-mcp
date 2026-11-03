@@ -4,5 +4,5 @@ const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url),
   version: string;
 };
 
-export const NAME = "lotse";
+export const NAME = "hetzner-mcp";
 export const VERSION = pkg.version;

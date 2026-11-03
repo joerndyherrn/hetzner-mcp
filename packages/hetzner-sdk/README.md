@@ -1,11 +1,11 @@
-# @lotse/hetzner-sdk
+# @joerndyherrn/hetzner-sdk
 
 Typed TypeScript client for the Hetzner Cloud API, the Hetzner API (Storage Boxes) and the Robot webservice (dedicated servers, server auction). Types and routing are generated from Hetzner's official OpenAPI specs and a community-curated Robot spec, and are updated automatically when Hetzner changes its API.
 
 > Unofficial. Not affiliated with Hetzner Online GmbH.
 
 ```ts
-import { HetznerClient } from "@lotse/hetzner-sdk";
+import { HetznerClient } from "@joerndyherrn/hetzner-sdk";
 
 const hetzner = new HetznerClient({ token: process.env.HCLOUD_TOKEN });
 
@@ -25,4 +25,4 @@ const offers = await robot.call("robot_list_market_products");
 
 Features: one generic, fully typed `call` for 250+ operations, pagination, action polling, rate-limit handling (one automatic retry when the budget resets within 15 s), typed errors (`HetznerApiError`, `HetznerClientError`), PHP-style form encoding for Robot, and an operation catalog with JSON Schemas (`getCatalog()`, `getOperation()`).
 
-Part of [Lotse](https://github.com/joerndyherrn/lotse). License: Apache-2.0.
+Part of [Hetzner MCP](https://github.com/joerndyherrn/hetzner-mcp). License: Apache-2.0.

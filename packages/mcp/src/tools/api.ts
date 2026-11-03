@@ -7,7 +7,7 @@ import {
   type HetznerClient,
   type JsonSchema,
   type RequestArgs,
-} from "@lotse/hetzner-sdk";
+} from "@joerndyherrn/hetzner-sdk";
 import { modeAllows } from "../config.js";
 import { type Context, UserError } from "../context.js";
 import { classify, type Risk, toolsetOf } from "../curation.js";
@@ -394,7 +394,7 @@ export function apiTools(ctx: Context): ToolDef[] {
   return [...tools, ...toolsetTools(ctx)];
 }
 
-/** Optional one-tool-per-operation mode for the toolsets enabled via LOTSE_TOOLSETS. */
+/** Optional one-tool-per-operation mode for the toolsets enabled via HETZNER_MCP_TOOLSETS. */
 function toolsetTools(ctx: Context): ToolDef[] {
   const enabled = new Set(ctx.settings.toolsets);
   if (!enabled.size) return [];

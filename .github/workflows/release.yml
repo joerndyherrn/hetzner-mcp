@@ -2,7 +2,8 @@ name: Release
 
 # Changesets opens a version PR; merging it publishes to npm (trusted publishing with
 # provenance), pushes the Docker image to GHCR and updates the MCP Registry entry.
-# Prerequisites: npm org "lotse" with trusted publishing for this workflow.
+# Prerequisites: npm scope "@joerndyherrn" with trusted publishing for this workflow, then set
+# the repository variable NPM_PUBLISH=true. Until then this workflow does nothing.
 on:
   push:
     branches: [main]
@@ -17,6 +18,7 @@ permissions:
 
 jobs:
   release:
+    if: vars.NPM_PUBLISH == 'true'
     runs-on: ubuntu-latest
     outputs:
       published: ${{ steps.changesets.outputs.published }}
@@ -62,8 +64,8 @@ jobs:
           provenance: true
           sbom: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/lotse:${{ steps.version.outputs.version }}
-            ghcr.io/${{ github.repository_owner }}/lotse:latest
+            ghcr.io/${{ github.repository_owner }}/hetzner-mcp:${{ steps.version.outputs.version }}
+            ghcr.io/${{ github.repository_owner }}/hetzner-mcp:latest
 
   mcp-registry:
     needs: [release, docker]
