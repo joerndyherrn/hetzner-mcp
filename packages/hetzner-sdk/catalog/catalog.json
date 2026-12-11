@@ -4,17 +4,17 @@
     "cloud": {
       "title": "Hetzner Cloud API",
       "baseUrl": "https://api.hetzner.cloud/v1",
-      "sha256": "1695d32342baff48795fe0402f43055690d0472c42bf9bd4ba02cd5d9ee06bb5"
+      "sha256": "95cfc28a2672e97a8a334632b38e53b4750d1ca7f8d5292db33a74aafe66f206"
     },
     "hetzner": {
       "title": "Hetzner API",
       "baseUrl": "https://api.hetzner.com/v1",
-      "sha256": "d24c437d69e338a40608bf5bba2c6a247cf210cc864855264864b044ee66f5c9"
+      "sha256": "d9d39700478d4f5f896ca870f00f6f47b3356f1b16d5ad1757acab1f0cb4d262"
     },
     "robot": {
       "title": "Hetzner Robot Webservice (community-curated subset)",
       "baseUrl": "https://robot-ws.your-server.de",
-      "sha256": "1c35f2d1cb99d249af52a14bcc6cdfc1376fcea8b1a2f1d1ba214bdd77eea468"
+      "sha256": "97e919e5bc5da0458410f39bd3c1877057c1008a04c9de529659eeba1081b290"
     }
   },
   "operations": [
@@ -2848,7 +2848,7 @@
                                   "maxLength": 256
                                 },
                                 "status_codes": {
-                                  "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                                  "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. May not c…",
                                   "type": "array",
                                   "items": {
                                     "type": "string"
@@ -2986,7 +2986,7 @@
                                   "maxLength": 256
                                 },
                                 "status_codes": {
-                                  "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                                  "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. May not c…",
                                   "type": "array",
                                   "items": {
                                     "type": "string"
@@ -3165,7 +3165,7 @@
                                   "maxLength": 256
                                 },
                                 "status_codes": {
-                                  "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                                  "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones. May not c…",
                                   "type": "array",
                                   "items": {
                                     "type": "string"
@@ -5686,7 +5686,7 @@
       "path": "/datacenters/{id}",
       "tag": "Data Centers",
       "summary": "Get a Data Center",
-      "description": "**Deprecated:** This endpoint is deprecated as of 01 June 2026 and will be removed after 01 October 2026. Returns a single Data Center.",
+      "description": "**Deprecated:** This endpoint was deprecated on 01 June 2026 and removed on 01 October 2026. It now returns `410 Gone`. Returns a single Data Center.",
       "deprecated": true,
       "params": [
         {
@@ -7516,7 +7516,7 @@
       "path": "/datacenters",
       "tag": "Data Centers",
       "summary": "List Data Centers",
-      "description": "**Deprecated:** This endpoint is deprecated as of 01 June 2026 and will be removed after 01 October 2026. Returns all Data Centers.",
+      "description": "**Deprecated:** This endpoint was deprecated on 01 June 2026 and removed on 01 October 2026. It now returns `410 Gone`. Returns all Data Centers.",
       "deprecated": true,
       "params": [
         {
@@ -7997,6 +7997,11 @@
           "required": false
         },
         {
+          "name": "ip",
+          "in": "query",
+          "required": false
+        },
+        {
           "name": "sort",
           "in": "query",
           "required": false
@@ -8022,6 +8027,10 @@
           "label_selector": {
             "type": "string",
             "description": "Filter resources by labels."
+          },
+          "ip": {
+            "type": "string",
+            "description": "Filter results by IP address."
           },
           "sort": {
             "type": "array",
@@ -8558,6 +8567,11 @@
           "name": "per_page",
           "in": "query",
           "required": false
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false
         }
       ],
       "inputSchema": {
@@ -8593,6 +8607,21 @@
             "minimum": 1,
             "maximum": 50,
             "description": "Maximum number of entries returned per page. For more information, see \"Pagination\"."
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "id",
+                "id:asc",
+                "id:desc",
+                "name",
+                "name:asc",
+                "name:desc"
+              ]
+            },
+            "description": "Sort resources by field and direction. May be used multiple times."
           }
         },
         "additionalProperties": false
@@ -8712,6 +8741,11 @@
       "description": "Gets all Load Balancer type objects.",
       "params": [
         {
+          "name": "sort",
+          "in": "query",
+          "required": false
+        },
+        {
           "name": "name",
           "in": "query",
           "required": false
@@ -8730,6 +8764,33 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "id",
+                "id:asc",
+                "id:desc",
+                "name",
+                "name:asc",
+                "name:desc",
+                "max_connections",
+                "max_connections:asc",
+                "max_connections:desc",
+                "max_services",
+                "max_services:asc",
+                "max_services:desc",
+                "max_targets",
+                "max_targets:asc",
+                "max_targets:desc",
+                "max_assigned_certificates",
+                "max_assigned_certificates:asc",
+                "max_assigned_certificates:desc"
+              ]
+            },
+            "description": "Sort resources by field and direction. May be used multiple times."
+          },
           "name": {
             "type": "string",
             "description": "Filter resources by their name."
@@ -9960,6 +10021,11 @@
           "name": "per_page",
           "in": "query",
           "required": false
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false
         }
       ],
       "inputSchema": {
@@ -9983,6 +10049,21 @@
             "minimum": 1,
             "maximum": 50,
             "description": "Maximum number of entries returned per page. For more information, see \"Pagination\"."
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "id",
+                "id:asc",
+                "id:desc",
+                "name",
+                "name:asc",
+                "name:desc"
+              ]
+            },
+            "description": "Sort resources by field and direction. May be used multiple times."
           }
         },
         "additionalProperties": false
@@ -13353,6 +13434,86 @@
       }
     },
     {
+      "id": "create_inference_token",
+      "api": "hetzner",
+      "method": "POST",
+      "path": "/inference_tokens",
+      "tag": "Inference Tokens",
+      "summary": "Create an Inference Token",
+      "description": "Creates an Inference Token. The response contains the key of the Inference Token. It is only returned once and cannot be retrieved again. #### Operation specific errors | Status | Code | Description | | --- | --- | --- | | `403` | `resource_limit_exceeded` | The account has reached the maximum number of Inference Tokens, the requested `cost_cap` is too high for the account, or the Inference Token exceeds the account's limit. | | `412` | `resource_unavailable` | The Inference Token Type named as `inference_token_type` is temporarily unavailable or no longer available. |",
+      "params": [
+        {
+          "name": "name",
+          "in": "body",
+          "required": true
+        },
+        {
+          "name": "labels",
+          "in": "body",
+          "required": false
+        },
+        {
+          "name": "inference_token_type",
+          "in": "body",
+          "required": true
+        },
+        {
+          "name": "cost_cap",
+          "in": "body",
+          "required": false
+        }
+      ],
+      "body": {
+        "mode": "merged",
+        "contentType": "application/json",
+        "required": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Name of the Inference Token.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192,
+            "pattern": "^[a-z0-9._-]+$"
+          },
+          "labels": {
+            "description": "User-defined labels (`key/value` pairs) for the Resource. For more information, see \"Labels\".",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "inference_token_type": {
+            "description": "ID or name of the Inference Token Type of the Inference Token. Cannot be changed after creation.",
+            "type": "string"
+          },
+          "cost_cap": {
+            "description": "Monthly cost cap of the Inference Token. For an Inference Token Type of kind `usage_based`, a cap of `10.00` is applied if omitted.",
+            "type": "object",
+            "properties": {
+              "net": {
+                "description": "Amount without VAT.",
+                "type": "string",
+                "format": "decimal",
+                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "net"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "inference_token_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "create_storage_box",
       "api": "hetzner",
       "method": "POST",
@@ -13656,6 +13817,21 @@
       }
     },
     {
+      "id": "delete_inference_token",
+      "api": "hetzner",
+      "method": "DELETE",
+      "path": "/inference_tokens/{id}",
+      "tag": "Inference Tokens",
+      "summary": "Delete an Inference Token",
+      "description": "Deletes an Inference Token. Requests that are already in progress still complete and are billed.",
+      "params": [],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "delete_storage_box",
       "api": "hetzner",
       "method": "DELETE",
@@ -13912,6 +14088,51 @@
       }
     },
     {
+      "id": "get_inference_model",
+      "api": "hetzner",
+      "method": "GET",
+      "path": "/inference_models/{id}",
+      "tag": "Inference Models",
+      "summary": "Get an Inference Model",
+      "description": "Returns a specific Inference Model with its prices without and with VAT, in the currency of the account.",
+      "params": [],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "get_inference_token",
+      "api": "hetzner",
+      "method": "GET",
+      "path": "/inference_tokens/{id}",
+      "tag": "Inference Tokens",
+      "summary": "Get an Inference Token",
+      "description": "Returns a single Inference Token.",
+      "params": [],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "get_inference_token_type",
+      "api": "hetzner",
+      "method": "GET",
+      "path": "/inference_token_types/{id}",
+      "tag": "Inference Token Types",
+      "summary": "Get an Inference Token Type",
+      "description": "Returns a specific Inference Token Type with its hourly and estimated monthly prices without and with VAT, in the currency of the account.",
+      "params": [],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
       "id": "get_storage_box",
       "api": "hetzner",
       "method": "GET",
@@ -14140,6 +14361,242 @@
         "required": [
           "id"
         ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "list_inference_models",
+      "api": "hetzner",
+      "method": "GET",
+      "path": "/inference_models",
+      "tag": "Inference Models",
+      "summary": "List Inference Models",
+      "description": "Returns a paginated list of Inference Models with their prices without and with VAT, in the currency of the account. Use `name` to find an Inference Model by the name used in inference requests.",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Filter resources by their name."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64",
+            "default": 1,
+            "minimum": 1,
+            "description": "Page number to return. For more information, see \"Pagination\"."
+          },
+          "per_page": {
+            "type": "integer",
+            "format": "int64",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of entries returned per page. For more information, see \"Pagination\"."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "list_inference_token_models",
+      "api": "hetzner",
+      "method": "GET",
+      "path": "/inference_tokens/{id}/models",
+      "tag": "Inference Tokens",
+      "summary": "List the Inference Models of an Inference Token",
+      "description": "Returns a paginated list of Inference Models the Inference Token may call, with its usage in the current UTC month.",
+      "params": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int64",
+            "default": 1,
+            "minimum": 1,
+            "description": "Page number to return. For more information, see \"Pagination\"."
+          },
+          "per_page": {
+            "type": "integer",
+            "format": "int64",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of entries returned per page. For more information, see \"Pagination\"."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "list_inference_token_types",
+      "api": "hetzner",
+      "method": "GET",
+      "path": "/inference_token_types",
+      "tag": "Inference Token Types",
+      "summary": "List Inference Token Types",
+      "description": "Returns a paginated list of Inference Token Types with their hourly and estimated monthly prices without and with VAT, in the currency of the account. Temporarily unavailable types are included with `available` set to `false`.",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Filter resources by their name."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64",
+            "default": 1,
+            "minimum": 1,
+            "description": "Page number to return. For more information, see \"Pagination\"."
+          },
+          "per_page": {
+            "type": "integer",
+            "format": "int64",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of entries returned per page. For more information, see \"Pagination\"."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "list_inference_tokens",
+      "api": "hetzner",
+      "method": "GET",
+      "path": "/inference_tokens",
+      "tag": "Inference Tokens",
+      "summary": "List Inference Tokens",
+      "description": "Returns a paginated list of Inference Tokens.",
+      "params": [
+        {
+          "name": "name",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "label_selector",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "inference_token_type",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false
+        }
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Filter resources by their name."
+          },
+          "label_selector": {
+            "type": "string",
+            "description": "Filter resources by labels."
+          },
+          "inference_token_type": {
+            "type": "string",
+            "description": "Filter by the ID or name of an Inference Token Type."
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "id",
+                "id:asc",
+                "id:desc",
+                "name",
+                "name:asc",
+                "name:desc",
+                "created",
+                "created:asc",
+                "created:desc"
+              ]
+            },
+            "description": "Sort resources by field and direction. May be used multiple times."
+          },
+          "page": {
+            "type": "integer",
+            "format": "int64",
+            "default": 1,
+            "minimum": 1,
+            "description": "Page number to return. For more information, see \"Pagination\"."
+          },
+          "per_page": {
+            "type": "integer",
+            "format": "int64",
+            "default": 25,
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum number of entries returned per page. For more information, see \"Pagination\"."
+          }
+        },
         "additionalProperties": false
       }
     },
@@ -14846,6 +15303,73 @@
           "id",
           "snapshot"
         ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "update_inference_token",
+      "api": "hetzner",
+      "method": "PUT",
+      "path": "/inference_tokens/{id}",
+      "tag": "Inference Tokens",
+      "summary": "Update an Inference Token",
+      "description": "Updates an Inference Token. #### Operation specific errors | Status | Code | Description | | --- | --- | --- | | `403` | `resource_limit_exceeded` | The requested `cost_cap` is too high for the account. |",
+      "params": [
+        {
+          "name": "name",
+          "in": "body",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "in": "body",
+          "required": false
+        },
+        {
+          "name": "cost_cap",
+          "in": "body",
+          "required": false
+        }
+      ],
+      "body": {
+        "mode": "merged",
+        "contentType": "application/json",
+        "required": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Name of the Inference Token.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192,
+            "pattern": "^[a-z0-9._-]+$"
+          },
+          "labels": {
+            "description": "User-defined labels (`key/value` pairs) for the Resource.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "cost_cap": {
+            "description": "Monthly cost cap of the Inference Token without VAT, in the currency of the account.",
+            "type": "object",
+            "properties": {
+              "net": {
+                "description": "Amount without VAT.",
+                "type": "string",
+                "format": "decimal",
+                "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "net"
+            ]
+          }
+        },
         "additionalProperties": false
       }
     },
