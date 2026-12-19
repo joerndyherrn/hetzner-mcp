@@ -2,13 +2,13 @@
   "specs": {
     "cloud": {
       "source": "https://docs.hetzner.cloud/cloud.spec.json",
-      "sha256": "1695d32342baff48795fe0402f43055690d0472c42bf9bd4ba02cd5d9ee06bb5",
-      "updatedAt": "2026-11-02T21:32:10.356Z"
+      "sha256": "4d62710c9b14243979e52fc6a37cecddf376ed1531773b0568b2ce8362f7791a",
+      "updatedAt": "2026-12-19T10:43:58.419Z"
     },
     "hetzner": {
       "source": "https://docs.hetzner.cloud/hetzner.spec.json",
-      "sha256": "d24c437d69e338a40608bf5bba2c6a247cf210cc864855264864b044ee66f5c9",
-      "updatedAt": "2026-11-02T21:32:10.536Z"
+      "sha256": "d9d39700478d4f5f896ca870f00f6f47b3356f1b16d5ad1757acab1f0cb4d262",
+      "updatedAt": "2026-12-19T10:43:58.622Z"
     }
   }
 }
