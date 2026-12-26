@@ -236,7 +236,7 @@ export interface paths {
         /**
          * List Data Centers
          * @deprecated
-         * @description **Deprecated:** This endpoint is deprecated as of 01 June 2026 and will be removed after 01 October 2026.
+         * @description **Deprecated:** This endpoint was deprecated on 01 June 2026 and removed on 01 October 2026. It now returns `410 Gone`.
          *
          *     Returns all [Data Centers](#tag/data-centers).
          */
@@ -259,7 +259,7 @@ export interface paths {
         /**
          * Get a Data Center
          * @deprecated
-         * @description **Deprecated:** This endpoint is deprecated as of 01 June 2026 and will be removed after 01 October 2026.
+         * @description **Deprecated:** This endpoint was deprecated on 01 June 2026 and removed on 01 October 2026. It now returns `410 Gone`.
          *
          *     Returns a single [Data Center](#tag/data-centers).
          */
@@ -3841,7 +3841,7 @@ export interface components {
                     /** @description String that must be contained in HTTP response in order to pass the health check. */
                     response?: string;
                     /**
-                     * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                     * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                      * @default [
                      *       "2??",
                      *       "3??"
@@ -3902,7 +3902,7 @@ export interface components {
                     /** @description String that must be contained in HTTP response in order to pass the health check. */
                     response?: string;
                     /**
-                     * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                     * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                      * @default [
                      *       "2??",
                      *       "3??"
@@ -3989,7 +3989,7 @@ export interface components {
                     /** @description String that must be contained in HTTP response in order to pass the health check. */
                     response?: string;
                     /**
-                     * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                     * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                      * @default [
                      *       "2??",
                      *       "3??"
@@ -4533,7 +4533,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4551,7 +4551,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4640,7 +4640,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4658,7 +4658,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4836,7 +4836,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -4854,7 +4854,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5037,7 +5037,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5055,7 +5055,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5201,7 +5201,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5219,7 +5219,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5308,7 +5308,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5326,7 +5326,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5439,7 +5439,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5457,7 +5457,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5588,7 +5588,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5606,7 +5606,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5645,7 +5645,7 @@ export interface operations {
                 content?: never;
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5663,7 +5663,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5806,7 +5806,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5824,7 +5824,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5913,7 +5913,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5931,7 +5931,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6022,7 +6022,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6040,7 +6040,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6236,7 +6236,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6254,7 +6254,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6388,7 +6388,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6406,7 +6406,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6640,7 +6640,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6658,7 +6658,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6991,7 +6991,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7009,7 +7009,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7155,7 +7155,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7173,7 +7173,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7262,7 +7262,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7280,7 +7280,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7455,7 +7455,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7473,7 +7473,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7670,7 +7670,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7688,7 +7688,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7727,7 +7727,7 @@ export interface operations {
                 content?: never;
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7745,7 +7745,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7888,7 +7888,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7906,7 +7906,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8032,7 +8032,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8050,7 +8050,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8172,7 +8172,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8190,7 +8190,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8349,7 +8349,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8367,7 +8367,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8458,7 +8458,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8476,7 +8476,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8512,6 +8512,8 @@ export interface operations {
                  *     For more information, see "[Label Selector](#description/label-selector)".
                  */
                 label_selector?: string;
+                /** @description Filter results by IP address. */
+                ip?: string;
                 /**
                  * @description Sort resources by field and direction. May be used multiple times.
                  *
@@ -8673,7 +8675,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8691,7 +8693,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8916,7 +8918,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8934,7 +8936,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9080,7 +9082,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9098,7 +9100,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9187,7 +9189,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9205,7 +9207,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9342,7 +9344,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9360,7 +9362,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9517,7 +9519,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9535,7 +9537,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9574,7 +9576,7 @@ export interface operations {
                 content?: never;
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9592,7 +9594,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9735,7 +9737,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9753,7 +9755,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9854,7 +9856,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9872,7 +9874,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9981,7 +9983,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9999,7 +10001,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10095,7 +10097,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10113,7 +10115,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10202,7 +10204,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10220,7 +10222,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10311,7 +10313,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10329,7 +10331,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10554,7 +10556,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10572,7 +10574,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10718,7 +10720,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10736,7 +10738,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10825,7 +10827,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10843,7 +10845,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10982,7 +10984,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11000,7 +11002,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11162,7 +11164,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11180,7 +11182,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11219,7 +11221,7 @@ export interface operations {
                 content?: never;
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11237,7 +11239,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11380,7 +11382,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11398,7 +11400,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11494,7 +11496,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11512,7 +11514,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11603,7 +11605,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11621,7 +11623,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11662,6 +11664,12 @@ export interface operations {
                 page?: number;
                 /** @description Maximum number of entries returned per page. For more information, see "[Pagination](#description/pagination)". */
                 per_page?: number;
+                /**
+                 * @description Sort resources by field and direction. May be used multiple times.
+                 *
+                 *     For more information, see "[Sorting](#description/sorting)".
+                 */
+                sort?: ("id" | "id:asc" | "id:desc" | "name" | "name:asc" | "name:desc")[];
             };
             header?: never;
             path?: never;
@@ -11765,7 +11773,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11783,7 +11791,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11872,7 +11880,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11890,7 +11898,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11912,6 +11920,12 @@ export interface operations {
     list_load_balancer_types: {
         parameters: {
             query?: {
+                /**
+                 * @description Sort resources by field and direction. May be used multiple times.
+                 *
+                 *     For more information, see "[Sorting](#description/sorting)".
+                 */
+                sort?: ("id" | "id:asc" | "id:desc" | "name" | "name:asc" | "name:desc" | "max_connections" | "max_connections:asc" | "max_connections:desc" | "max_services" | "max_services:asc" | "max_services:desc" | "max_targets" | "max_targets:asc" | "max_targets:desc" | "max_assigned_certificates" | "max_assigned_certificates:asc" | "max_assigned_certificates:desc")[];
                 /**
                  * @description Filter resources by their name.
                  *
@@ -12083,7 +12097,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12101,7 +12115,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12247,7 +12261,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12265,7 +12279,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12576,7 +12590,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -12629,7 +12643,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -12708,7 +12722,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -12964,7 +12978,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12982,7 +12996,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -13069,7 +13083,7 @@ export interface operations {
                                 /** @description String that must be contained in HTTP response in order to pass the health check. */
                                 response?: string;
                                 /**
-                                 * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                 * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                  * @default [
                                  *       "2??",
                                  *       "3??"
@@ -13122,7 +13136,7 @@ export interface operations {
                                 /** @description String that must be contained in HTTP response in order to pass the health check. */
                                 response?: string;
                                 /**
-                                 * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                 * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                  * @default [
                                  *       "2??",
                                  *       "3??"
@@ -13201,7 +13215,7 @@ export interface operations {
                                 /** @description String that must be contained in HTTP response in order to pass the health check. */
                                 response?: string;
                                 /**
-                                 * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                 * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                  * @default [
                                  *       "2??",
                                  *       "3??"
@@ -13605,7 +13619,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -13658,7 +13672,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -13737,7 +13751,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -14002,7 +14016,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -14020,7 +14034,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -14166,7 +14180,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -14184,7 +14198,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -14273,7 +14287,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -14291,7 +14305,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -14580,7 +14594,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -14633,7 +14647,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -14712,7 +14726,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -14930,7 +14944,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -14948,7 +14962,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15255,7 +15269,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -15308,7 +15322,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -15387,7 +15401,7 @@ export interface operations {
                                         /** @description String that must be contained in HTTP response in order to pass the health check. */
                                         response?: string;
                                         /**
-                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+                                         * @description List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
                                          * @default [
                                          *       "2??",
                                          *       "3??"
@@ -15605,7 +15619,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15623,7 +15637,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15712,7 +15726,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15730,7 +15744,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15873,7 +15887,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15891,7 +15905,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16061,7 +16075,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16079,7 +16093,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16216,7 +16230,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16234,7 +16248,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16342,7 +16356,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16360,7 +16374,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16459,7 +16473,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16477,7 +16491,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16580,7 +16594,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16598,7 +16612,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16694,7 +16708,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16712,7 +16726,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16808,7 +16822,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16826,7 +16840,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16922,7 +16936,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16940,7 +16954,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17039,7 +17053,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17057,7 +17071,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17146,7 +17160,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17164,7 +17178,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17253,7 +17267,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17271,7 +17285,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17402,7 +17416,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17420,7 +17434,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17622,7 +17636,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17640,7 +17654,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17731,7 +17745,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17749,7 +17763,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17824,7 +17838,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17842,7 +17856,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17973,7 +17987,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17991,7 +18005,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18068,7 +18082,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18086,7 +18100,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18290,7 +18304,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18308,7 +18322,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18545,7 +18559,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18563,7 +18577,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18709,7 +18723,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18727,7 +18741,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18816,7 +18830,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18834,7 +18848,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18978,7 +18992,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18996,7 +19010,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19164,7 +19178,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19182,7 +19196,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19221,7 +19235,7 @@ export interface operations {
                 content?: never;
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19239,7 +19253,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19382,7 +19396,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19400,7 +19414,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19524,7 +19538,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19542,7 +19556,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19666,7 +19680,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19684,7 +19698,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19788,7 +19802,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19806,7 +19820,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19906,7 +19920,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19924,7 +19938,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20048,7 +20062,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20066,7 +20080,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20162,7 +20176,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20180,7 +20194,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20271,7 +20285,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20289,7 +20303,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20429,7 +20443,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20447,7 +20461,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20583,7 +20597,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20601,7 +20615,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20735,7 +20749,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20753,7 +20767,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20824,7 +20838,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20842,7 +20856,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20931,7 +20945,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20949,7 +20963,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20988,7 +21002,7 @@ export interface operations {
                 content?: never;
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21006,7 +21020,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21300,7 +21314,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21318,7 +21332,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21525,7 +21539,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21543,7 +21557,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21787,7 +21801,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21805,7 +21819,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21951,7 +21965,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21969,7 +21983,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22058,7 +22072,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22076,7 +22090,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22219,7 +22233,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22237,7 +22251,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22328,7 +22342,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22346,7 +22360,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22492,7 +22506,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22510,7 +22524,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22681,7 +22695,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22699,7 +22713,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22738,7 +22752,7 @@ export interface operations {
                 content?: never;
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22756,7 +22770,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22860,7 +22874,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22878,7 +22892,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -22987,7 +23001,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23005,7 +23019,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23101,7 +23115,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23119,7 +23133,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23208,7 +23222,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23226,7 +23240,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23259,6 +23273,12 @@ export interface operations {
                 page?: number;
                 /** @description Maximum number of entries returned per page. For more information, see "[Pagination](#description/pagination)". */
                 per_page?: number;
+                /**
+                 * @description Sort resources by field and direction. May be used multiple times.
+                 *
+                 *     For more information, see "[Sorting](#description/sorting)".
+                 */
+                sort?: ("id" | "id:asc" | "id:desc" | "name" | "name:asc" | "name:desc")[];
             };
             header?: never;
             path?: never;
@@ -23469,7 +23489,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23487,7 +23507,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23683,7 +23703,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23701,7 +23721,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -24304,7 +24324,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -24322,7 +24342,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25029,7 +25049,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25047,7 +25067,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25193,7 +25213,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25211,7 +25231,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25300,7 +25320,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25318,7 +25338,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25853,7 +25873,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25871,7 +25891,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26424,7 +26444,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26442,7 +26462,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26531,7 +26551,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26549,7 +26569,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26692,7 +26712,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26710,7 +26730,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26809,7 +26829,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26827,7 +26847,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26923,7 +26943,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26941,7 +26961,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27051,7 +27071,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27069,7 +27089,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27170,7 +27190,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27188,7 +27208,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27291,7 +27311,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27309,7 +27329,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27407,7 +27427,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27425,7 +27445,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27523,7 +27543,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27541,7 +27561,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27747,7 +27767,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27765,7 +27785,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27864,7 +27884,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27882,7 +27902,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27971,7 +27991,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27989,7 +28009,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28078,7 +28098,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28096,7 +28116,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28185,7 +28205,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28203,7 +28223,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28292,7 +28312,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28310,7 +28330,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28414,7 +28434,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28432,7 +28452,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28521,7 +28541,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28539,7 +28559,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28628,7 +28648,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28646,7 +28666,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28735,7 +28755,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28753,7 +28773,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28854,7 +28874,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28872,7 +28892,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28961,7 +28981,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28979,7 +28999,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29072,7 +29092,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29090,7 +29110,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29179,7 +29199,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29197,7 +29217,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29288,7 +29308,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29306,7 +29326,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29395,7 +29415,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29413,7 +29433,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29504,7 +29524,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29522,7 +29542,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29597,7 +29617,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29615,7 +29635,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29744,7 +29764,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29762,7 +29782,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29842,7 +29862,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29860,7 +29880,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29927,7 +29947,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29945,7 +29965,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30030,7 +30050,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30048,7 +30068,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30087,7 +30107,7 @@ export interface operations {
                 content?: never;
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30105,7 +30125,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30304,7 +30324,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30322,7 +30342,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30585,7 +30605,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30603,7 +30623,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30749,7 +30769,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30767,7 +30787,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30856,7 +30876,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30874,7 +30894,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31007,7 +31027,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31025,7 +31045,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31176,7 +31196,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31194,7 +31214,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31233,7 +31253,7 @@ export interface operations {
                 content?: never;
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31251,7 +31271,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31394,7 +31414,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31412,7 +31432,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31526,7 +31546,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31544,7 +31564,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31640,7 +31660,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31658,7 +31678,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31747,7 +31767,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31765,7 +31785,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31861,7 +31881,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31879,7 +31899,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31970,7 +31990,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31988,7 +32008,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -32325,7 +32345,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -32343,7 +32363,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -32796,7 +32816,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -32814,7 +32834,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33086,7 +33106,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33104,7 +33124,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33392,7 +33412,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33410,7 +33430,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33499,7 +33519,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33517,7 +33537,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33576,7 +33596,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33594,7 +33614,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33740,7 +33760,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33758,7 +33778,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33847,7 +33867,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33865,7 +33885,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34008,7 +34028,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34026,7 +34046,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34117,7 +34137,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34135,7 +34155,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34254,7 +34274,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34272,7 +34292,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34368,7 +34388,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34386,7 +34406,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34489,7 +34509,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34507,7 +34527,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34607,7 +34627,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34625,7 +34645,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34801,7 +34821,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -34819,7 +34839,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35026,7 +35046,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35044,7 +35064,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35154,7 +35174,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35172,7 +35192,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35298,7 +35318,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35316,7 +35336,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35407,7 +35427,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35425,7 +35445,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35523,7 +35543,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35541,7 +35561,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35645,7 +35665,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35663,7 +35683,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35774,7 +35794,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35792,7 +35812,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35910,7 +35930,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35928,7 +35948,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -36039,7 +36059,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -36057,7 +36077,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -36164,7 +36184,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a user error. */
-            "4xx": {
+            "4XX": {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -36182,7 +36202,7 @@ export interface operations {
                 };
             };
             /** @description Request failed with a server error. */
-            "5xx": {
+            "5XX": {
                 headers: {
                     [name: string]: unknown;
                 };
